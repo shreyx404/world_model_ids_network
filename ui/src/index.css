@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@theme {
+  --color-deep-space: #070D16;
+  --color-vault-panel: #0C1724;
+  --color-electric-cyan: #65DDF5;
+  --color-ice-white: #DCEAF4;
+  --color-signal-amber: #F3BD68;
+  --color-alert-coral: #F17E86;
+  --color-system-teal: #5EDAC0;
+  --color-hairline: #1B2C3E;
+  --color-muted: #7F97AE;
+
+  --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-deep-space: #070D16;
+  --bg-vault-panel: #0C1724;
+  --border-hairline: #1B2C3E;
+  --color-electric-cyan: #65DDF5;
+  --color-ice-white: #DCEAF4;
+  --color-signal-amber: #F3BD68;
+  --color-alert-coral: #F17E86;
+  --color-system-teal: #5EDAC0;
+  --text-muted: #7F97AE;
+  --ease-observatory: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-deep-space: #F3F6FA;
+  --bg-vault-panel: #FFFFFF;
+  --border-hairline: #CBD7E6;
+  --color-electric-cyan: #0B7A96;
+  --color-ice-white: #0F172A;
+  --text-muted: #475569;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep-space);
+  color: var(--color-ice-white);
+  font-family: var(--font-sans);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.vault-panel {
+  background-color: rgba(12, 23, 36, 0.84);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(10px);
+}
+
+html.light .vault-panel {
+  background-color: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.vault-panel-subtle {
+  background-color: rgba(12, 23, 36, 0.62);
+  border: 1px solid rgba(27, 44, 62, 0.85);
+}
+
+html.light .vault-panel-subtle {
+  background-color: rgba(248, 250, 252, 0.92);
+  border-color: rgba(203, 215, 230, 0.95);
+}
+
+/* Comprehensive Light Mode ("Bright Mode") readability across all Observatory pages */
+html.light .text-\[\#DCEAF4\],
+html.light .text-\[\#F0F6FB\],
+html.light .text-\[\#EDF4FA\] {
+  color: #0F172A;
+}
+
+html.light .text-\[\#9BB2C7\],
+html.light .text-\[\#8DA5BB\],
+html.light .text-\[\#9EB5C9\] {
+  color: #334155;
+}
+
+html.light .text-\[\#7F97AE\],
+html.light .text-\[\#667D94\],
+html.light .text-\[\#5B738B\] {
+  color: #475569;
+}
+
+html.light .text-\[\#65DDF5\] {
+  color: #0369A1;
+}
+
+html.light .text-\[\#5EDAC0\] {
+  color: #0F766E;
+}
+
+html.light .text-\[\#F3BD68\] {
+  color: #B45309;
+}
+
+html.light .text-\[\#F17E86\] {
+  color: #BE123C;
+}
+
+html.light .bg-\[\#070D16\],
+html.light .bg-\[\#070D16\]\/90,
+html.light .bg-\[\#070D16\]\/85,
+html.light .bg-\[\#070D16\]\/80,
+html.light .bg-\[\#070D16\]\/75,
+html.light .bg-\[\#070D16\]\/70,
+html.light .bg-\[\#070D16\]\/65,
+html.light .bg-\[\#070D16\]\/60 {
+  background-color: rgba(241, 245, 249, 0.92);
+}
+
+html.light .bg-\[\#0C1724\],
+html.light .bg-\[\#0C1724\]\/80,
+html.light .bg-\[\#0C1724\]\/70 {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+html.light .border-\[\#1B2C3E\],
+html.light .border-\[\#1B2C3E\]\/50,
+html.light .border-\[\#1B2C3E\]\/40 {
+  border-color: #CBD7E6;
+}
+
+html.light .border-\[\#65DDF5\],
+html.light .border-\[\#65DDF5\]\/60,
+html.light .border-\[\#65DDF5\]\/70,
+html.light .border-\[\#65DDF5\]\/50 {
+  border-color: #0284C7;
+}
+
+html.light .fill-\[\#DCEAF4\] {
+  fill: #0F172A;
+}
+
+html.light .fill-\[\#7F97AE\] {
+  fill: #475569;
+}
+
+html.light .fill-\[\#65DDF5\] {
+  fill: #0369A1;
+}
+
+html.light .fill-\[\#F17E86\] {
+  fill: #BE123C;
+}
+
+@keyframes terminalEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-terminal-in {
+  animation: terminalEntrance 420ms var(--ease-observatory) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-terminal-in {
+    animation: none;
+  }
+}

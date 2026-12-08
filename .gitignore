@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/raw/
+data/processed/
+artifacts/checkpoints/
+!data/attack_crosswalk.json
+ui/.env
+ui/node_modules/
+ui/dist/
+artifacts/.api_secret
+artifacts/users.db
+artifacts/logs/
+~$*
+~WRL*.tmp

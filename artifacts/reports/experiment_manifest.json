@@ -1,0 +1,147 @@
+{
+  "manifest_version": "1.0",
+  "experiment_id": "wm_ids_benchmark_v1",
+  "experiment_name": "World Model IDS (CIC-IDS-2018 5s Forecast Divergence & Add-Ons)",
+  "created_utc": "2026-12-07T21:16:56.729227+00:00",
+  "dataset_identity": "CSE-CIC-IDS2018 (3-day sample + optional full)",
+  "feature_schema_version": "cicids2018_35dim_v1",
+  "feature_schema_sha256": "16b479230b1bf6e9c2a0903fe8b1c45e8259503900ad260590b499e2c8c8cd60",
+  "preprocessing": {
+    "signed_log1p": true,
+    "train_only_zscore": true,
+    "clip_z": 5.0,
+    "window_seconds": 5,
+    "seq_len": 12,
+    "horizons": [
+      3,
+      5
+    ]
+  },
+  "model_architecture": "LSTMWorldModel (1-layer LSTM encoder-decoder, hidden_dim=32)",
+  "evaluation_split": "chronological_wed_thu_fri_5s",
+  "seed": 42,
+  "python_version": "3.14.2",
+  "sys_platform": "win32",
+  "git_commit": "4f0caef494bb5b5f2bcc85c6dc5c1cf1aebfb05c",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "shap": "0.54.1",
+    "fastapi": "0.165.2",
+    "streamlit": "1.68.0"
+  },
+  "provenance_note": "SHA-256 cryptographic hashes provide artifact provenance and tamper evidence (not blockchain consensus).",
+  "artifacts": {
+    "artifacts/checkpoints/world_model_benign_k3.pt": {
+      "sha256": "dba1cb8cea4b73e6fbe2ea721af38d833493ce9b96451bf99f97c80967bb9211",
+      "size_bytes": 124362
+    },
+    "artifacts/checkpoints/world_model_benign_k5.pt": {
+      "sha256": "dd3a59e186c970af7d9c48b412571a2ff34e61b4d43cb516666e48d3f7aa499e",
+      "size_bytes": 124362
+    },
+    "artifacts/checkpoints/world_model_k3.pt": {
+      "sha256": "a93f0386d7a34390e8e72c3bfe7c65ee3279d8d7ad003f2d1b3c3253025419ed",
+      "size_bytes": 124081
+    },
+    "artifacts/checkpoints/world_model_k5.pt": {
+      "sha256": "05e3160d4869fc609d85d8d3d332573665c8460c496333c2a6c6f1c1f245b8e8",
+      "size_bytes": 124081
+    },
+    "artifacts/checkpoints/world_model_supervised_k3.pt": {
+      "sha256": "a68ab6c3569d554e8c35769447d28de7ab188dd9b8d670491eae8c50796bedf1",
+      "size_bytes": 124550
+    },
+    "artifacts/checkpoints/world_model_supervised_k5.pt": {
+      "sha256": "5863138456892bff783d3a5a010502dc5575fe67f37ce96b11f8da1907c8c921",
+      "size_bytes": 124550
+    },
+    "artifacts/precomputed_replays.json": {
+      "sha256": "7349c90c6218c34db27d465862cb12c3963a0f7283ffa42d03964887b41c13ea",
+      "size_bytes": 539449
+    },
+    "artifacts/reports/phase1_summary.json": {
+      "sha256": "a8d5d8671214733a430bd1074ceab9adb8ebe83aca2f8486686a87e8d611f512",
+      "size_bytes": 2125
+    },
+    "artifacts/reports/phase1_window_ablation.json": {
+      "sha256": "3e03581a186c41e800b453bf85dabde9dec81b25c0e48653ddbd9cbd570215ce",
+      "size_bytes": 3129
+    },
+    "artifacts/reports/phase2_world_model_report.json": {
+      "sha256": "ad3bc12a8fb1332fb72ff1b93af2d08746b51a2c155f21e08d4b06301bc08ef7",
+      "size_bytes": 21781
+    },
+    "artifacts/reports/phase3_evaluation_report.json": {
+      "sha256": "89c499d28f7d26746573c5cb0e314c42d2dc305e8601a024d11fe2c2ac2165bd",
+      "size_bytes": 40549
+    },
+    "artifacts/reports/phase4_explainability_report.json": {
+      "sha256": "37c41415146effe1b64b655952e753814066dce9b0a1c0c685a6b2f9bbfe3591",
+      "size_bytes": 11946
+    },
+    "artifacts/reports/research_addons_report.json": {
+      "sha256": "ae9e98948dbae20fd84ab05b362dc8837ad03ce1228e33ed959f8daf68111ba3",
+      "size_bytes": 79494
+    },
+    "data/attack_crosswalk.json": {
+      "sha256": "1af50c1055a30a6f1a1997840a7f77ee92408c88d35e92195524be63c690883f",
+      "size_bytes": 5361
+    },
+    "data/processed/scaler_5s.npz": {
+      "sha256": "0e5b39451b7e0522233b86c143c950b931ffebc70f9431d51fc31ebfd7fb7c16",
+      "size_bytes": 8580
+    },
+    "data/processed/sequences_5s_k3_test.npz": {
+      "sha256": "ab85ddf0bed36b3c798c076eb86688ebeecdfa7d8c660ed7512d40f87076d044",
+      "size_bytes": 587344
+    },
+    "data/processed/sequences_5s_k3_train.npz": {
+      "sha256": "7191d987afc2aa92052b0ee078fa3a93a755bf3809a02804e6e40dc90a721cef",
+      "size_bytes": 1067020
+    },
+    "data/processed/sequences_5s_k3_val.npz": {
+      "sha256": "c222586c0c9e8ad295ec9f8a6ef1dd53de327aff5dc00dc84532277ab2273398",
+      "size_bytes": 596352
+    },
+    "data/processed/sequences_5s_k5_test.npz": {
+      "sha256": "0c3fb9b28f0398abb13defb627c5a1b2d6a4b7f1ec3c82fb56efbf6f40c33f11",
+      "size_bytes": 643920
+    },
+    "data/processed/sequences_5s_k5_train.npz": {
+      "sha256": "c861e05d1c6dcfe8d488458cb104a062fd669d2758d891f67c739b412a4c7c50",
+      "size_bytes": 1176452
+    },
+    "data/processed/sequences_5s_k5_val.npz": {
+      "sha256": "1ef815a961aa4e9084fa3dfbc1bfe7e49f6596d4ac0e3b65418f368166b80435",
+      "size_bytes": 654112
+    },
+    "data/processed/windows_5s_test.csv": {
+      "sha256": "c43bf6f76ff08ad1146a3f60d7d78290b28470edbe04fad51a3a76e5b008b197",
+      "size_bytes": 178248
+    },
+    "data/processed/windows_5s_train.csv": {
+      "sha256": "343f426d6577ffad7033f6b4d3620549d94fbc6b4e5704d8702cf2b15e506496",
+      "size_bytes": 298200
+    },
+    "data/processed/windows_5s_val.csv": {
+      "sha256": "4aa92b71012b695797f37d6750c3c326602d6e44217d3735a68beed281eba16a",
+      "size_bytes": 178188
+    },
+    "data/raw/cicids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv": {
+      "sha256": "d96f38e7496aba83475031e6fb8c6fdf1abf6aa1b71325a917798f3c7de93de1",
+      "size_bytes": 352368373
+    },
+    "data/raw/cicids2018/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv": {
+      "sha256": "b0534c5d7d8b41e03df71c6966c995d116a8ed28e61f377c8b14cdf5d28f4edf",
+      "size_bytes": 107842858
+    },
+    "data/raw/cicids2018/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv": {
+      "sha256": "acff8bc61376ee031d80878ee6099e0b1a87a1bd711d8068298421418c9f8147",
+      "size_bytes": 358223333
+    }
+  }
+}

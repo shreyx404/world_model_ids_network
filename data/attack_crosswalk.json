@@ -1,0 +1,141 @@
+{
+  "note": "Approximate hand-curated crosswalk mapping CIC-IDS-2018 and CTU-13 dataset labels to MITRE ATT&CK tactics/techniques. CIC-IDS-2018 captures are isolated per day and do not ship with native ATT&CK labels.",
+  "approximate": true,
+  "tactics": [
+    "Benign",
+    "Reconnaissance",
+    "Credential Access",
+    "Initial Access",
+    "Execution / Persistence",
+    "Command and Control",
+    "Impact"
+  ],
+  "mappings": [
+    {
+      "dataset_label": "Benign",
+      "dataset": "CIC-IDS-2018 / CTU-13",
+      "tactic": "Benign",
+      "technique_id": "N/A",
+      "technique_name": "Normal Baseline Traffic",
+      "approximate": false,
+      "rationale": "Normal background network flows without attack labels."
+    },
+    {
+      "dataset_label": "Port Scan",
+      "dataset": "CIC-IDS / CTU-13",
+      "tactic": "Reconnaissance",
+      "technique_id": "T1595",
+      "technique_name": "Active Scanning",
+      "approximate": true,
+      "rationale": "High rate of short SYN/probe flows across destination ports approximates active network scanning."
+    },
+    {
+      "dataset_label": "FTP-BruteForce",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Credential Access",
+      "technique_id": "T1110",
+      "technique_name": "Brute Force",
+      "approximate": true,
+      "rationale": "Repeated short-lived authentication flows against port 21 approximate automated credential guessing."
+    },
+    {
+      "dataset_label": "SSH-Bruteforce",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Credential Access",
+      "technique_id": "T1110",
+      "technique_name": "Brute Force",
+      "approximate": true,
+      "rationale": "Repeated SSH connection attempts with elevated handshake/flag frequency approximate credential brute forcing."
+    },
+    {
+      "dataset_label": "Brute Force -Web",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "approximate": true,
+      "rationale": "HTTP-targeted brute force/web probing approximates initial web-application access attempts."
+    },
+    {
+      "dataset_label": "Brute Force -XSS",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "approximate": true,
+      "rationale": "Cross-site scripting payloads sent over HTTP flows approximate public-facing web exploitation."
+    },
+    {
+      "dataset_label": "SQL Injection",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "approximate": true,
+      "rationale": "Malformed web requests targeting backend queries map approximately to exploiting public-facing apps."
+    },
+    {
+      "dataset_label": "Infilteration",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Execution / Persistence",
+      "technique_id": "T1105",
+      "technique_name": "Ingress Tool Transfer",
+      "approximate": true,
+      "rationale": "CIC-IDS-2018 Infiltration scenarios involve Dropbox/email payload delivery followed by internal network scanning from a compromised host; mapped approximately as post-compromise execution/persistence."
+    },
+    {
+      "dataset_label": "Bot",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Command and Control",
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "approximate": true,
+      "rationale": "Periodic botnet C2 beaconing (Zeus/Ares in CIC-IDS-2018) over HTTP/TCP approximates application-layer C2."
+    },
+    {
+      "dataset_label": "Botnet",
+      "dataset": "CTU-13",
+      "tactic": "Command and Control",
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "approximate": true,
+      "rationale": "CTU-13 botnet flows capture C2 coordination and secondary spam/scan traffic, mapped approximately to C2."
+    },
+    {
+      "dataset_label": "DoS attacks-Hulk",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Impact",
+      "technique_id": "T1498",
+      "technique_name": "Network Denial of Service",
+      "approximate": true,
+      "rationale": "High-volume HTTP flood traffic degrades service availability and maps approximately to Network DoS."
+    },
+    {
+      "dataset_label": "DoS attacks-SlowHTTPTest",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Impact",
+      "technique_id": "T1498",
+      "technique_name": "Network Denial of Service",
+      "approximate": true,
+      "rationale": "Long-duration partial HTTP connections exhaust server sockets and map approximately to Network DoS."
+    },
+    {
+      "dataset_label": "DDOS attack-HOIC",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Impact",
+      "technique_id": "T1498",
+      "technique_name": "Network Denial of Service",
+      "approximate": true,
+      "rationale": "Distributed HTTP flood bursts map approximately to Network Denial of Service."
+    },
+    {
+      "dataset_label": "DDOS attack-LOIC-UDP",
+      "dataset": "CIC-IDS-2018",
+      "tactic": "Impact",
+      "technique_id": "T1498",
+      "technique_name": "Network Denial of Service",
+      "approximate": true,
+      "rationale": "High-rate UDP flood traffic maps approximately to Network Denial of Service."
+    }
+  ]
+}

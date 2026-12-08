@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "window_seconds": 5,
+  "seq_len": 12,
+  "horizons": [3, 5],
+  "preprocessing": {
+    "signed_log1p": true,
+    "train_only_zscore": true,
+    "clip_z": 5.0
+  },
+  "workbench_defaults": {
+    "horizon": 5,
+    "detector": "world_model_benign",
+    "threshold_policy": "original_calibrated",
+    "prevalence": 1.0,
+    "calibration": "none",
+    "feature_group": "all",
+    "day_filter": "all"
+  },
+  "data_paths": {
+    "raw_cicids2018": "data/raw/cicids2018",
+    "raw_ctu13": "data/raw/ctu13",
+    "processed": "data/processed",
+    "reports": "artifacts/reports",
+    "checkpoints": "artifacts/checkpoints"
+  }
+}

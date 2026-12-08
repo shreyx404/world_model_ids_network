@@ -1,0 +1,694 @@
+{
+  "dataset": {
+    "name": "CSE-CIC-IDS2018",
+    "seed": 42,
+    "small_sample_rows_per_file": 40000,
+    "total_flows_loaded": 119994,
+    "flows_per_day": {
+      "Wednesday-14-02-2018": 39998,
+      "Thursday-01-03-2018": 39998,
+      "Friday-02-03-2018": 39998
+    },
+    "attack_labels_flow_level": {
+      "Benign": 88532,
+      "Infilteration": 11454,
+      "SSH-Bruteforce": 9832,
+      "Bot": 6406,
+      "FTP-BruteForce": 3770
+    },
+    "default_window_seconds": 5,
+    "seq_len": 12,
+    "context_seconds": 60,
+    "state_dim": 35,
+    "windows_per_split": {
+      "train": 562,
+      "val": 335,
+      "test": 331
+    },
+    "attack_windows_per_split": {
+      "train": 241,
+      "val": 117,
+      "test": 212
+    },
+    "sequence_shapes": {
+      "k3": {
+        "train": [
+          473,
+          12,
+          35
+        ],
+        "val": [
+          264,
+          12,
+          35
+        ],
+        "test": [
+          260,
+          12,
+          35
+        ]
+      },
+      "k5": {
+        "train": [
+          461,
+          12,
+          35
+        ],
+        "val": [
+          256,
+          12,
+          35
+        ],
+        "test": [
+          252,
+          12,
+          35
+        ]
+      }
+    },
+    "clip_z": 5.0,
+    "required_csv_columns": [
+      "Dst Port",
+      "Protocol",
+      "Timestamp",
+      "Flow Duration",
+      "Tot Fwd Pkts",
+      "Tot Bwd Pkts",
+      "TotLen Fwd Pkts",
+      "TotLen Bwd Pkts",
+      "Flow Byts/s",
+      "Flow Pkts/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Pkt Len Mean",
+      "Pkt Len Std",
+      "FIN Flag Cnt",
+      "SYN Flag Cnt",
+      "RST Flag Cnt",
+      "PSH Flag Cnt",
+      "ACK Flag Cnt",
+      "URG Flag Cnt",
+      "Down/Up Ratio",
+      "Active Mean",
+      "Idle Mean",
+      "Label"
+    ]
+  },
+  "features": {
+    "total_count": 35,
+    "group_counts": {
+      "Flow Statistics": 17,
+      "TCP Flags": 7,
+      "Timing / IAT Statistics": 8,
+      "Protocol Indicators": 3
+    },
+    "items": [
+      {
+        "name": "flow_count",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated flow burst rate",
+        "low_description": "unusually quiet flow rate",
+        "index": 0
+      },
+      {
+        "name": "dst_port_nunique",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusually high destination port spread (probing/scanning)",
+        "low_description": "narrow destination port concentration",
+        "index": 1
+      },
+      {
+        "name": "well_known_port_frac",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated well-known service port traffic",
+        "low_description": "shift toward ephemeral/high destination ports",
+        "index": 2
+      },
+      {
+        "name": "flow_duration_mean",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "prolonged average flow duration",
+        "low_description": "unusually short-lived flows",
+        "index": 3
+      },
+      {
+        "name": "flow_duration_max",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "abnormally long maximum flow session",
+        "low_description": "compressed maximum flow duration",
+        "index": 4
+      },
+      {
+        "name": "tot_fwd_pkts_sum",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "high outbound forward packet volume",
+        "low_description": "low outbound packet volume",
+        "index": 5
+      },
+      {
+        "name": "tot_bwd_pkts_sum",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "high inbound response packet volume",
+        "low_description": "suppressed inbound response packets",
+        "index": 6
+      },
+      {
+        "name": "totlen_fwd_bytes_sum",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated outbound byte volume",
+        "low_description": "low outbound byte volume",
+        "index": 7
+      },
+      {
+        "name": "totlen_bwd_bytes_sum",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated inbound byte volume",
+        "low_description": "low inbound byte volume",
+        "index": 8
+      },
+      {
+        "name": "flow_bytes_per_s_mean",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated average byte throughput",
+        "low_description": "depressed average byte throughput",
+        "index": 9
+      },
+      {
+        "name": "flow_bytes_per_s_max",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "sharp peak byte-rate spike",
+        "low_description": "muted peak byte rate",
+        "index": 10
+      },
+      {
+        "name": "flow_pkts_per_s_mean",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated packet-per-second rate",
+        "low_description": "low packet-per-second rate",
+        "index": 11
+      },
+      {
+        "name": "pkt_len_mean_avg",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "larger-than-normal average packet size",
+        "low_description": "smaller-than-normal packet size",
+        "index": 12
+      },
+      {
+        "name": "pkt_len_std_avg",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "high packet-size variance",
+        "low_description": "uniform packet sizes",
+        "index": 13
+      },
+      {
+        "name": "down_up_ratio_mean",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "skewed download-to-upload byte ratio",
+        "low_description": "inverted download/upload ratio",
+        "index": 14
+      },
+      {
+        "name": "active_mean_avg",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "extended active burst periods",
+        "low_description": "brief active flow periods",
+        "index": 15
+      },
+      {
+        "name": "idle_mean_avg",
+        "group": "Flow Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusually long idle gaps (beaconing/stalls)",
+        "low_description": "continuous traffic without idle gaps",
+        "index": 16
+      },
+      {
+        "name": "fin_flag_cnt_sum",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated TCP FIN teardown count",
+        "low_description": "suppressed TCP FIN teardowns",
+        "index": 17
+      },
+      {
+        "name": "syn_flag_cnt_sum",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusually high TCP SYN count (connection sweeps)",
+        "low_description": "suppressed TCP SYN activity",
+        "index": 18
+      },
+      {
+        "name": "rst_flag_cnt_sum",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated TCP RST resets (refused/probed ports)",
+        "low_description": "low TCP RST activity",
+        "index": 19
+      },
+      {
+        "name": "psh_flag_cnt_sum",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated TCP PSH interactive/payload pushes",
+        "low_description": "low TCP PSH flag rate",
+        "index": 20
+      },
+      {
+        "name": "ack_flag_cnt_sum",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated TCP ACK count",
+        "low_description": "suppressed TCP ACK responses",
+        "index": 21
+      },
+      {
+        "name": "urg_flag_cnt_sum",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusual TCP URG flag presence",
+        "low_description": "no TCP URG flags",
+        "index": 22
+      },
+      {
+        "name": "syn_ack_ratio",
+        "group": "TCP Flags",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "abnormal SYN/ACK handshake ratio",
+        "low_description": "low SYN/ACK handshake ratio",
+        "index": 23
+      },
+      {
+        "name": "flow_iat_mean_avg",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusual mean inter-arrival interval",
+        "low_description": "tightly packed inter-arrival intervals",
+        "index": 24
+      },
+      {
+        "name": "flow_iat_std_avg",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "irregular flow inter-arrival jitter",
+        "low_description": "mechanically regular flow timing",
+        "index": 25
+      },
+      {
+        "name": "flow_iat_max_max",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "prolonged gap between packets",
+        "low_description": "short maximum inter-packet gap",
+        "index": 26
+      },
+      {
+        "name": "flow_iat_min_min",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "elevated minimum inter-arrival gap",
+        "low_description": "near-zero minimum inter-packet gap",
+        "index": 27
+      },
+      {
+        "name": "fwd_iat_mean_avg",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusual outbound packet spacing",
+        "low_description": "rapid outbound packet bursts",
+        "index": 28
+      },
+      {
+        "name": "fwd_iat_std_avg",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "irregular outbound timing jitter",
+        "low_description": "periodic outbound timing (beaconing)",
+        "index": 29
+      },
+      {
+        "name": "bwd_iat_mean_avg",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "unusual response packet spacing",
+        "low_description": "rapid response packet bursts",
+        "index": 30
+      },
+      {
+        "name": "bwd_iat_std_avg",
+        "group": "Timing / IAT Statistics",
+        "continuous": true,
+        "transform": "signed_log1p + train_zscore (\u00b15 clip)",
+        "high_description": "irregular response timing jitter",
+        "low_description": "uniform response timing",
+        "index": 31
+      },
+      {
+        "name": "proto_tcp",
+        "group": "Protocol Indicators",
+        "continuous": false,
+        "transform": "binary_onehot_passthrough",
+        "high_description": "predominantly TCP window traffic",
+        "low_description": "shift away from TCP",
+        "index": 32
+      },
+      {
+        "name": "proto_udp",
+        "group": "Protocol Indicators",
+        "continuous": false,
+        "transform": "binary_onehot_passthrough",
+        "high_description": "predominantly UDP window traffic",
+        "low_description": "shift away from UDP",
+        "index": 33
+      },
+      {
+        "name": "proto_other",
+        "group": "Protocol Indicators",
+        "continuous": false,
+        "transform": "binary_onehot_passthrough",
+        "high_description": "unusual non-TCP/UDP protocol dominance",
+        "low_description": "standard TCP/UDP mix",
+        "index": 34
+      }
+    ]
+  },
+  "world_model": {
+    "k3": {
+      "horizon": 3,
+      "lookahead_seconds": 15,
+      "config": {
+        "input_dim": 35,
+        "hidden_dim": 32,
+        "num_layers": 1,
+        "horizon": 3,
+        "num_stages": 7,
+        "dropout": 0.25,
+        "div_weight": 0.5
+      },
+      "pretrain": {
+        "lr": 0.0003,
+        "patience": 6,
+        "epochs_ran": 30,
+        "best_epoch": 30,
+        "n_benign_train_sequences": 236,
+        "n_benign_val_sequences": 165,
+        "train_huber_curve": [
+          0.24738,
+          0.24694,
+          0.246,
+          0.24571,
+          0.24178,
+          0.23802,
+          0.23762,
+          0.23861,
+          0.24238,
+          0.23458,
+          0.24105,
+          0.23775,
+          0.23292,
+          0.23257,
+          0.2359,
+          0.23127,
+          0.22983,
+          0.22887,
+          0.22953,
+          0.22652,
+          0.23093,
+          0.222,
+          0.22118,
+          0.21858,
+          0.22126,
+          0.22295,
+          0.21907,
+          0.21711,
+          0.21707,
+          0.21886
+        ],
+        "val_huber_curve": [
+          0.35089,
+          0.34818,
+          0.34557,
+          0.34304,
+          0.34048,
+          0.33787,
+          0.33514,
+          0.33234,
+          0.32931,
+          0.32617,
+          0.32292,
+          0.31944,
+          0.31588,
+          0.3123,
+          0.30879,
+          0.30549,
+          0.30249,
+          0.29927,
+          0.29658,
+          0.29405,
+          0.2916,
+          0.28962,
+          0.2878,
+          0.28585,
+          0.28366,
+          0.28197,
+          0.28088,
+          0.27995,
+          0.2785,
+          0.27732
+        ],
+        "val_mse_autoregressive_curve": [
+          0.8966,
+          0.88908,
+          0.88186,
+          0.8748,
+          0.86769,
+          0.86036,
+          0.85266,
+          0.84475,
+          0.83617,
+          0.82718,
+          0.81774,
+          0.8076,
+          0.79722,
+          0.78664,
+          0.77627,
+          0.76636,
+          0.75731,
+          0.7476,
+          0.7394,
+          0.73142,
+          0.72389,
+          0.71746,
+          0.71133,
+          0.70526,
+          0.69885,
+          0.69325,
+          0.68913,
+          0.68588,
+          0.68146,
+          0.67775
+        ],
+        "initial_val_mse": 0.8966,
+        "final_val_mse": 0.67775,
+        "calibrated_div_prob_threshold": 0.5
+      },
+      "checkpoints": {
+        "world_model_benign_only": "artifacts/checkpoints/world_model_benign_k3.pt",
+        "world_model_plus_supervised_head": "artifacts/checkpoints/world_model_supervised_k3.pt"
+      }
+    },
+    "k5": {
+      "horizon": 5,
+      "lookahead_seconds": 25,
+      "config": {
+        "input_dim": 35,
+        "hidden_dim": 32,
+        "num_layers": 1,
+        "horizon": 5,
+        "num_stages": 7,
+        "dropout": 0.25,
+        "div_weight": 0.5
+      },
+      "pretrain": {
+        "lr": 0.0003,
+        "patience": 6,
+        "epochs_ran": 30,
+        "best_epoch": 30,
+        "n_benign_train_sequences": 226,
+        "n_benign_val_sequences": 156,
+        "train_huber_curve": [
+          0.24996,
+          0.23564,
+          0.24718,
+          0.26994,
+          0.24691,
+          0.23952,
+          0.24173,
+          0.24289,
+          0.23636,
+          0.22711,
+          0.24081,
+          0.24522,
+          0.24226,
+          0.24303,
+          0.23901,
+          0.24814,
+          0.23388,
+          0.22989,
+          0.23735,
+          0.24818,
+          0.22609,
+          0.22516,
+          0.23075,
+          0.23084,
+          0.22045,
+          0.22696,
+          0.2121,
+          0.22355,
+          0.22948,
+          0.22876
+        ],
+        "val_huber_curve": [
+          0.37695,
+          0.37044,
+          0.36479,
+          0.3596,
+          0.3547,
+          0.35007,
+          0.3456,
+          0.34105,
+          0.33648,
+          0.33197,
+          0.32768,
+          0.32341,
+          0.31931,
+          0.31535,
+          0.3114,
+          0.30789,
+          0.30475,
+          0.30176,
+          0.2987,
+          0.29608,
+          0.29365,
+          0.29124,
+          0.28923,
+          0.28762,
+          0.28679,
+          0.28564,
+          0.28394,
+          0.28186,
+          0.28038,
+          0.27929
+        ],
+        "val_mse_autoregressive_curve": [
+          0.96194,
+          0.94379,
+          0.92797,
+          0.91332,
+          0.89945,
+          0.8864,
+          0.87364,
+          0.8606,
+          0.8475,
+          0.83453,
+          0.82215,
+          0.80973,
+          0.79763,
+          0.78594,
+          0.77431,
+          0.7637,
+          0.75396,
+          0.74482,
+          0.73607,
+          0.72816,
+          0.72069,
+          0.71356,
+          0.70741,
+          0.70243,
+          0.69903,
+          0.69504,
+          0.69006,
+          0.68446,
+          0.68028,
+          0.67697
+        ],
+        "initial_val_mse": 0.96194,
+        "final_val_mse": 0.67697,
+        "calibrated_div_prob_threshold": 0.5
+      },
+      "checkpoints": {
+        "world_model_benign_only": "artifacts/checkpoints/world_model_benign_k5.pt",
+        "world_model_plus_supervised_head": "artifacts/checkpoints/world_model_supervised_k5.pt"
+      }
+    }
+  },
+  "runtime": {
+    "mode": "offline_precomputed",
+    "backend_api_connected": false,
+    "ctu13_status": "pending",
+    "ctu13_reason": "No local CTU-13 .binetflow/.csv files found; CTU-13 loader implemented and tested, cross-dataset evaluation marked pending.",
+    "last_completed_phase": "Phase 4 \u00b7 Precomputed Replays & SHAP Export",
+    "artifact_files": {
+      "phase1_summary": "artifacts\\reports\\phase1_summary.json",
+      "phase1_ablation": "artifacts\\reports\\phase1_window_ablation.json",
+      "phase2_report": "artifacts\\reports\\phase2_world_model_report.json",
+      "phase3_report": "artifacts\\reports\\phase3_evaluation_report.json",
+      "replays": "artifacts\\precomputed_replays.json",
+      "crosswalk": "data\\attack_crosswalk.json"
+    }
+  }
+}

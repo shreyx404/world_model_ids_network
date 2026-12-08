@@ -1,0 +1,1346 @@
+{
+  "seed": 42,
+  "window_seconds": 5,
+  "baseline_comparison": {
+    "n_evaluated_windows": 272,
+    "window_seconds": 5,
+    "windows_by_class": {
+      "benign": 82,
+      "attack": 190,
+      "total": 272,
+      "attack_prevalence": 0.6985
+    },
+    "windows_by_class_5pct": {
+      "benign": 82,
+      "attack": 4,
+      "total": 86,
+      "attack_prevalence": 0.0465
+    },
+    "models": {
+      "logistic_regression": {
+        "roc_auc": 0.3227,
+        "pr_auc": 0.6395,
+        "macro_f1": 0.3062,
+        "precision": 0.6667,
+        "recall": 0.0947,
+        "fpr": 0.1098,
+        "fpr_at_80_recall": 0.9634,
+        "false_alerts_per_hour": 79.02,
+        "tp": 18,
+        "fp": 9,
+        "tn": 73,
+        "fn": 172,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.1616,
+            0.4499
+          ],
+          "pr_auc_ci": [
+            0.4287,
+            0.8476
+          ]
+        },
+        "threshold": 0.8
+      },
+      "plain_lstm": {
+        "roc_auc": 0.3079,
+        "pr_auc": 0.5798,
+        "macro_f1": 0.2957,
+        "precision": 0.4925,
+        "recall": 0.1737,
+        "fpr": 0.4146,
+        "fpr_at_80_recall": 0.9146,
+        "false_alerts_per_hour": 298.54,
+        "tp": 33,
+        "fp": 34,
+        "tn": 48,
+        "fn": 157,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.1527,
+            0.433
+          ],
+          "pr_auc_ci": [
+            0.3919,
+            0.83
+          ]
+        },
+        "threshold": 0.2,
+        "best_val_roc_auc": 0.8192
+      },
+      "persistence": {
+        "roc_auc": 0.6536,
+        "pr_auc": 0.8142,
+        "macro_f1": 0.4226,
+        "precision": 0.9091,
+        "recall": 0.2105,
+        "fpr": 0.0488,
+        "fpr_at_80_recall": 0.6707,
+        "false_alerts_per_hour": 35.12,
+        "tp": 40,
+        "fp": 4,
+        "tn": 78,
+        "fn": 150,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.2895,
+            0.5259
+          ],
+          "pr_auc_ci": [
+            0.6459,
+            0.9405
+          ]
+        },
+        "threshold": 0.35
+      },
+      "world_model_benign_k3": {
+        "roc_auc": 0.7015,
+        "pr_auc": 0.8365,
+        "macro_f1": 0.355,
+        "precision": 0.9231,
+        "recall": 0.1263,
+        "fpr": 0.0244,
+        "fpr_at_80_recall": 0.5854,
+        "false_alerts_per_hour": 17.56,
+        "tp": 24,
+        "fp": 2,
+        "tn": 80,
+        "fn": 166,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.2116,
+            0.4689
+          ],
+          "pr_auc_ci": [
+            0.6871,
+            0.9458
+          ]
+        },
+        "threshold": 0.5
+      },
+      "world_model_benign_k5": {
+        "roc_auc": 0.7072,
+        "pr_auc": 0.841,
+        "macro_f1": 0.3228,
+        "precision": 0.9444,
+        "recall": 0.0895,
+        "fpr": 0.0122,
+        "fpr_at_80_recall": 0.561,
+        "false_alerts_per_hour": 8.78,
+        "tp": 17,
+        "fp": 1,
+        "tn": 81,
+        "fn": 173,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.1903,
+            0.4363
+          ],
+          "pr_auc_ci": [
+            0.6914,
+            0.9502
+          ]
+        },
+        "threshold": 0.5
+      },
+      "world_model_supervised_k3": {
+        "roc_auc": 0.4074,
+        "pr_auc": 0.6429,
+        "macro_f1": 0.2989,
+        "precision": 0.5714,
+        "recall": 0.1053,
+        "fpr": 0.1829,
+        "fpr_at_80_recall": 0.7683,
+        "false_alerts_per_hour": 131.71,
+        "tp": 20,
+        "fp": 15,
+        "tn": 67,
+        "fn": 170,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.1553,
+            0.4395
+          ],
+          "pr_auc_ci": [
+            0.4534,
+            0.8756
+          ]
+        },
+        "threshold": 0.8
+      },
+      "world_model_supervised_k5": {
+        "roc_auc": 0.2625,
+        "pr_auc": 0.5862,
+        "macro_f1": 0.2493,
+        "precision": 0.3871,
+        "recall": 0.0632,
+        "fpr": 0.2317,
+        "fpr_at_80_recall": 0.8537,
+        "false_alerts_per_hour": 166.83,
+        "tp": 12,
+        "fp": 19,
+        "tn": 63,
+        "fn": 178,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 190,
+          "total": 272,
+          "attack_prevalence": 0.6985
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 1000,
+          "n_blocks": 24,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.1179,
+            0.3816
+          ],
+          "pr_auc_ci": [
+            0.399,
+            0.8114
+          ]
+        },
+        "threshold": 0.8
+      }
+    },
+    "models_5pct_prevalence": {
+      "logistic_regression": {
+        "roc_auc": 0.0793,
+        "pr_auc": 0.0311,
+        "macro_f1": 0.4591,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.1098,
+        "fpr_at_80_recall": 0.9878,
+        "false_alerts_per_hour": 79.02,
+        "tp": 0,
+        "fp": 9,
+        "tn": 73,
+        "fn": 4,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.4166,
+            0.4815
+          ],
+          "pr_auc_ci": [
+            0.0099,
+            0.1212
+          ]
+        },
+        "threshold": 0.8
+      },
+      "plain_lstm": {
+        "roc_auc": 0.3689,
+        "pr_auc": 0.0444,
+        "macro_f1": 0.3865,
+        "precision": 0.0286,
+        "recall": 0.25,
+        "fpr": 0.4146,
+        "fpr_at_80_recall": 0.8659,
+        "false_alerts_per_hour": 298.54,
+        "tp": 1,
+        "fp": 34,
+        "tn": 48,
+        "fn": 3,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.2432,
+            0.5202
+          ],
+          "pr_auc_ci": [
+            0.0175,
+            0.2152
+          ]
+        },
+        "threshold": 0.2
+      },
+      "persistence": {
+        "roc_auc": 0.4756,
+        "pr_auc": 0.1096,
+        "macro_f1": 0.5896,
+        "precision": 0.2,
+        "recall": 0.25,
+        "fpr": 0.0488,
+        "fpr_at_80_recall": 0.9512,
+        "false_alerts_per_hour": 35.12,
+        "tp": 1,
+        "fp": 4,
+        "tn": 78,
+        "fn": 3,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.4694,
+            0.6921
+          ],
+          "pr_auc_ci": [
+            0.0103,
+            0.4192
+          ]
+        },
+        "threshold": 0.35
+      },
+      "world_model_benign_k3": {
+        "roc_auc": 0.3963,
+        "pr_auc": 0.1162,
+        "macro_f1": 0.4819,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0244,
+        "fpr_at_80_recall": 0.9268,
+        "false_alerts_per_hour": 17.56,
+        "tp": 0,
+        "fp": 2,
+        "tn": 80,
+        "fn": 4,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.4444,
+            0.495
+          ],
+          "pr_auc_ci": [
+            0.0104,
+            0.3781
+          ]
+        },
+        "threshold": 0.5
+      },
+      "world_model_benign_k5": {
+        "roc_auc": 0.4665,
+        "pr_auc": 0.1205,
+        "macro_f1": 0.485,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0122,
+        "fpr_at_80_recall": 0.8537,
+        "false_alerts_per_hour": 8.78,
+        "tp": 0,
+        "fp": 1,
+        "tn": 81,
+        "fn": 4,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.4483,
+            0.4975
+          ],
+          "pr_auc_ci": [
+            0.0111,
+            0.3862
+          ]
+        },
+        "threshold": 0.5
+      },
+      "world_model_supervised_k3": {
+        "roc_auc": 0.3689,
+        "pr_auc": 0.0459,
+        "macro_f1": 0.4379,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.1829,
+        "fpr_at_80_recall": 0.9756,
+        "false_alerts_per_hour": 131.71,
+        "tp": 0,
+        "fp": 15,
+        "tn": 67,
+        "fn": 4,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.3602,
+            0.4821
+          ],
+          "pr_auc_ci": [
+            0.0126,
+            0.2337
+          ]
+        },
+        "threshold": 0.8
+      },
+      "world_model_supervised_k5": {
+        "roc_auc": 0.2348,
+        "pr_auc": 0.0362,
+        "macro_f1": 0.4228,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.2317,
+        "fpr_at_80_recall": 0.9634,
+        "false_alerts_per_hour": 166.83,
+        "tp": 0,
+        "fp": 19,
+        "tn": 63,
+        "fn": 4,
+        "windows_by_class": {
+          "benign": 82,
+          "attack": 4,
+          "total": 86,
+          "attack_prevalence": 0.0465
+        },
+        "ci_95": {
+          "n_resamples": 1000,
+          "valid_resamples": 878,
+          "n_blocks": 10,
+          "block_size": 12,
+          "macro_f1_ci": [
+            0.3115,
+            0.4788
+          ],
+          "pr_auc_ci": [
+            0.012,
+            0.152
+          ]
+        },
+        "threshold": 0.8
+      }
+    },
+    "relative_detection_delay": {
+      "world_model_benign_k3_vs_logistic_regression": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 2,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 1,
+        "n_positive_episodes": 1,
+        "n_zero_episodes": 0,
+        "n_negative_episodes": 0,
+        "median_relative_delay_windows": 49.0,
+        "median_relative_delay_seconds": 245.0,
+        "mean_relative_delay_windows": 49.0,
+        "mean_relative_delay_seconds": 245.0,
+        "median_wm_delay_windows": 1.0,
+        "median_baseline_delay_windows": 25.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": 75,
+            "baseline_first_alert_idx": 124,
+            "wm_delay_windows": 1,
+            "baseline_delay_windows": 50,
+            "relative_delay_windows": 49,
+            "relative_delay_seconds": 245.0
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 224,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      },
+      "world_model_benign_k3_vs_plain_lstm": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 4,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 3,
+        "n_positive_episodes": 1,
+        "n_zero_episodes": 0,
+        "n_negative_episodes": 0,
+        "median_relative_delay_windows": 94.0,
+        "median_relative_delay_seconds": 470.0,
+        "mean_relative_delay_windows": 94.0,
+        "mean_relative_delay_seconds": 470.0,
+        "median_wm_delay_windows": 1.0,
+        "median_baseline_delay_windows": 0.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 0,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": 75,
+            "baseline_first_alert_idx": 169,
+            "wm_delay_windows": 1,
+            "baseline_delay_windows": 95,
+            "relative_delay_windows": 94,
+            "relative_delay_seconds": 470.0
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 224,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 245,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      },
+      "world_model_benign_k5_vs_logistic_regression": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 2,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 1,
+        "n_positive_episodes": 1,
+        "n_zero_episodes": 0,
+        "n_negative_episodes": 0,
+        "median_relative_delay_windows": 49.0,
+        "median_relative_delay_seconds": 245.0,
+        "mean_relative_delay_windows": 49.0,
+        "mean_relative_delay_seconds": 245.0,
+        "median_wm_delay_windows": 1.0,
+        "median_baseline_delay_windows": 25.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": 75,
+            "baseline_first_alert_idx": 124,
+            "wm_delay_windows": 1,
+            "baseline_delay_windows": 50,
+            "relative_delay_windows": 49,
+            "relative_delay_seconds": 245.0
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 224,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      },
+      "world_model_benign_k5_vs_plain_lstm": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 4,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 3,
+        "n_positive_episodes": 1,
+        "n_zero_episodes": 0,
+        "n_negative_episodes": 0,
+        "median_relative_delay_windows": 94.0,
+        "median_relative_delay_seconds": 470.0,
+        "mean_relative_delay_windows": 94.0,
+        "mean_relative_delay_seconds": 470.0,
+        "median_wm_delay_windows": 1.0,
+        "median_baseline_delay_windows": 0.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 0,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": 75,
+            "baseline_first_alert_idx": 169,
+            "wm_delay_windows": 1,
+            "baseline_delay_windows": 95,
+            "relative_delay_windows": 94,
+            "relative_delay_seconds": 470.0
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 224,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 245,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      },
+      "world_model_benign_k5_vs_persistence": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 1,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 0,
+        "n_positive_episodes": 0,
+        "n_zero_episodes": 1,
+        "n_negative_episodes": 0,
+        "median_relative_delay_windows": 0.0,
+        "median_relative_delay_seconds": 0.0,
+        "mean_relative_delay_windows": 0.0,
+        "mean_relative_delay_seconds": 0.0,
+        "median_wm_delay_windows": 1.0,
+        "median_baseline_delay_windows": 1.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": 75,
+            "baseline_first_alert_idx": 75,
+            "wm_delay_windows": 1,
+            "baseline_delay_windows": 1,
+            "relative_delay_windows": 0,
+            "relative_delay_seconds": 0.0
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      },
+      "world_model_supervised_k5_vs_logistic_regression": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 2,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 1,
+        "n_positive_episodes": 0,
+        "n_zero_episodes": 0,
+        "n_negative_episodes": 1,
+        "median_relative_delay_windows": -3.0,
+        "median_relative_delay_seconds": -15.0,
+        "mean_relative_delay_windows": -3.0,
+        "mean_relative_delay_seconds": -15.0,
+        "median_wm_delay_windows": 3.0,
+        "median_baseline_delay_windows": 25.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 124,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 50,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": 227,
+            "baseline_first_alert_idx": 224,
+            "wm_delay_windows": 3,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": -3,
+            "relative_delay_seconds": -15.0
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": null,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": null,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      },
+      "world_model_supervised_k5_vs_plain_lstm": {
+        "definition": "delay = first_alert_window - episode_start_window; relative_delay = baseline_delay - world_model_delay (positive = World Model earlier; negative = World Model slower)",
+        "window_seconds": 5,
+        "total_episodes": 4,
+        "wm_detected_episodes": 1,
+        "baseline_detected_episodes": 4,
+        "both_detected_episodes": 1,
+        "wm_only_detected_episodes": 0,
+        "baseline_only_detected_episodes": 3,
+        "n_positive_episodes": 0,
+        "n_zero_episodes": 0,
+        "n_negative_episodes": 1,
+        "median_relative_delay_windows": -3.0,
+        "median_relative_delay_seconds": -15.0,
+        "mean_relative_delay_windows": -3.0,
+        "mean_relative_delay_seconds": -15.0,
+        "median_wm_delay_windows": 3.0,
+        "median_baseline_delay_windows": 0.0,
+        "episodes": [
+          {
+            "episode_index": 0,
+            "start_idx": 0,
+            "end_idx": 24,
+            "duration_windows": 24,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 0,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 1,
+            "start_idx": 74,
+            "end_idx": 224,
+            "duration_windows": 150,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 169,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 95,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          },
+          {
+            "episode_index": 2,
+            "start_idx": 224,
+            "end_idx": 239,
+            "duration_windows": 15,
+            "wm_first_alert_idx": 227,
+            "baseline_first_alert_idx": 224,
+            "wm_delay_windows": 3,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": -3,
+            "relative_delay_seconds": -15.0
+          },
+          {
+            "episode_index": 3,
+            "start_idx": 245,
+            "end_idx": 246,
+            "duration_windows": 1,
+            "wm_first_alert_idx": null,
+            "baseline_first_alert_idx": 245,
+            "wm_delay_windows": null,
+            "baseline_delay_windows": 0,
+            "relative_delay_windows": null,
+            "relative_delay_seconds": null
+          }
+        ]
+      }
+    }
+  },
+  "leave_one_attack_out_same_day": {
+    "status": "completed",
+    "shared_day_id": "Wednesday-14-02-2018",
+    "train_seen_attack_classes": [
+      "FTP-BruteForce"
+    ],
+    "excluded_unseen_attack_class": "SSH-Bruteforce",
+    "n_train_sequences_after_exclusion": 37,
+    "windows_by_class": {
+      "benign": 24,
+      "attack": 48,
+      "total": 72,
+      "attack_prevalence": 0.6667
+    },
+    "results": {
+      "logistic_regression": {
+        "roc_auc": 0.974,
+        "pr_auc": 0.9855,
+        "macro_f1": 0.4688,
+        "precision": 1.0,
+        "recall": 0.2292,
+        "fpr": 0.0,
+        "fpr_at_80_recall": 0.0417,
+        "false_alerts_per_hour": 0.0,
+        "tp": 11,
+        "fp": 0,
+        "tn": 24,
+        "fn": 37,
+        "windows_by_class": {
+          "benign": 24,
+          "attack": 48,
+          "total": 72,
+          "attack_prevalence": 0.6667
+        }
+      },
+      "plain_lstm": {
+        "roc_auc": 0.895,
+        "pr_auc": 0.9505,
+        "macro_f1": 0.4,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "fpr_at_80_recall": 0.1667,
+        "false_alerts_per_hour": 720.0,
+        "tp": 48,
+        "fp": 24,
+        "tn": 0,
+        "fn": 0,
+        "windows_by_class": {
+          "benign": 24,
+          "attack": 48,
+          "total": 72,
+          "attack_prevalence": 0.6667
+        }
+      },
+      "persistence": {
+        "roc_auc": 0.3038,
+        "pr_auc": 0.5779,
+        "macro_f1": 0.3369,
+        "precision": 0.5333,
+        "recall": 0.1667,
+        "fpr": 0.2917,
+        "fpr_at_80_recall": 0.9583,
+        "false_alerts_per_hour": 210.0,
+        "tp": 8,
+        "fp": 7,
+        "tn": 17,
+        "fn": 40,
+        "windows_by_class": {
+          "benign": 24,
+          "attack": 48,
+          "total": 72,
+          "attack_prevalence": 0.6667
+        }
+      },
+      "world_model_benign_only": {
+        "roc_auc": 0.3941,
+        "pr_auc": 0.6031,
+        "macro_f1": 0.4074,
+        "precision": 0.5952,
+        "recall": 0.5208,
+        "fpr": 0.7083,
+        "fpr_at_80_recall": 0.7917,
+        "false_alerts_per_hour": 510.0,
+        "tp": 25,
+        "fp": 17,
+        "tn": 7,
+        "fn": 23,
+        "windows_by_class": {
+          "benign": 24,
+          "attack": 48,
+          "total": 72,
+          "attack_prevalence": 0.6667
+        }
+      },
+      "world_model_supervised": {
+        "roc_auc": 0.4036,
+        "pr_auc": 0.6141,
+        "macro_f1": 0.4047,
+        "precision": 0.5897,
+        "recall": 0.4792,
+        "fpr": 0.6667,
+        "fpr_at_80_recall": 0.7917,
+        "false_alerts_per_hour": 480.0,
+        "tp": 23,
+        "fp": 16,
+        "tn": 8,
+        "fn": 25,
+        "windows_by_class": {
+          "benign": 24,
+          "attack": 48,
+          "total": 72,
+          "attack_prevalence": 0.6667
+        }
+      }
+    }
+  },
+  "unseen_day_plus_attack_stress_case": {
+    "label": "unseen_day_plus_attack_stress_case",
+    "excluded_attack_class": "Bot",
+    "test_day_id": "Friday-02-03-2018",
+    "n_train_sequences_after_exclusion": 402,
+    "windows_by_class": {
+      "benign": 32,
+      "attack": 16,
+      "total": 48,
+      "attack_prevalence": 0.3333
+    },
+    "results": {
+      "logistic_regression": {
+        "roc_auc": 0.7285,
+        "pr_auc": 0.5481,
+        "macro_f1": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "fpr_at_80_recall": 0.4375,
+        "false_alerts_per_hour": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 32,
+        "fn": 16,
+        "windows_by_class": {
+          "benign": 32,
+          "attack": 16,
+          "total": 48,
+          "attack_prevalence": 0.3333
+        }
+      },
+      "plain_lstm": {
+        "roc_auc": 0.9766,
+        "pr_auc": 0.9617,
+        "macro_f1": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "fpr_at_80_recall": 0.0,
+        "false_alerts_per_hour": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 32,
+        "fn": 16,
+        "windows_by_class": {
+          "benign": 32,
+          "attack": 16,
+          "total": 48,
+          "attack_prevalence": 0.3333
+        }
+      },
+      "persistence": {
+        "roc_auc": 0.4941,
+        "pr_auc": 0.3677,
+        "macro_f1": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "fpr_at_80_recall": 0.75,
+        "false_alerts_per_hour": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 32,
+        "fn": 16,
+        "windows_by_class": {
+          "benign": 32,
+          "attack": 16,
+          "total": 48,
+          "attack_prevalence": 0.3333
+        }
+      },
+      "world_model_benign_only": {
+        "roc_auc": 0.5625,
+        "pr_auc": 0.4364,
+        "macro_f1": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "fpr_at_80_recall": 0.75,
+        "false_alerts_per_hour": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 32,
+        "fn": 16,
+        "windows_by_class": {
+          "benign": 32,
+          "attack": 16,
+          "total": 48,
+          "attack_prevalence": 0.3333
+        }
+      },
+      "world_model_supervised": {
+        "roc_auc": 0.877,
+        "pr_auc": 0.7811,
+        "macro_f1": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "fpr_at_80_recall": 0.25,
+        "false_alerts_per_hour": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 32,
+        "fn": 16,
+        "windows_by_class": {
+          "benign": 32,
+          "attack": 16,
+          "total": 48,
+          "attack_prevalence": 0.3333
+        }
+      }
+    }
+  },
+  "threshold_transfer": {
+    "pooled_calibration": {
+      "pooled_days": [
+        "Friday-02-03-2018",
+        "Thursday-01-03-2018",
+        "Wednesday-14-02-2018"
+      ],
+      "total_benign_windows": 281,
+      "pooled_p95_z_threshold": 1.9165,
+      "per_day_at_pooled_threshold": {
+        "Friday-02-03-2018": {
+          "benign_windows": 38,
+          "benign_z_div_mean": -1.7211,
+          "benign_z_div_p95": 0.0,
+          "fpr_at_pooled_threshold": 0.0,
+          "false_alerts_per_hour": 0.0
+        },
+        "Thursday-01-03-2018": {
+          "benign_windows": 219,
+          "benign_z_div_mean": -0.0265,
+          "benign_z_div_p95": 1.991,
+          "fpr_at_pooled_threshold": 0.0639,
+          "false_alerts_per_hour": 46.03
+        },
+        "Wednesday-14-02-2018": {
+          "benign_windows": 24,
+          "benign_z_div_mean": -0.9791,
+          "benign_z_div_p95": 1.4461,
+          "fpr_at_pooled_threshold": 0.0417,
+          "false_alerts_per_hour": 30.0
+        }
+      }
+    },
+    "cross_day_transfer": [
+      {
+        "calibrated_on_day": "Friday-02-03-2018",
+        "source_p95_z_threshold": 0.0,
+        "evaluated_on_day": "Friday-02-03-2018",
+        "target_benign_windows": 38,
+        "target_fpr": 0.0789,
+        "target_false_alerts_per_hour": 56.84
+      },
+      {
+        "calibrated_on_day": "Friday-02-03-2018",
+        "source_p95_z_threshold": 0.0,
+        "evaluated_on_day": "Thursday-01-03-2018",
+        "target_benign_windows": 219,
+        "target_fpr": 0.4429,
+        "target_false_alerts_per_hour": 318.9
+      },
+      {
+        "calibrated_on_day": "Friday-02-03-2018",
+        "source_p95_z_threshold": 0.0,
+        "evaluated_on_day": "Wednesday-14-02-2018",
+        "target_benign_windows": 24,
+        "target_fpr": 0.2083,
+        "target_false_alerts_per_hour": 150.0
+      },
+      {
+        "calibrated_on_day": "Thursday-01-03-2018",
+        "source_p95_z_threshold": 1.991,
+        "evaluated_on_day": "Friday-02-03-2018",
+        "target_benign_windows": 38,
+        "target_fpr": 0.0,
+        "target_false_alerts_per_hour": 0.0
+      },
+      {
+        "calibrated_on_day": "Thursday-01-03-2018",
+        "source_p95_z_threshold": 1.991,
+        "evaluated_on_day": "Thursday-01-03-2018",
+        "target_benign_windows": 219,
+        "target_fpr": 0.0502,
+        "target_false_alerts_per_hour": 36.16
+      },
+      {
+        "calibrated_on_day": "Thursday-01-03-2018",
+        "source_p95_z_threshold": 1.991,
+        "evaluated_on_day": "Wednesday-14-02-2018",
+        "target_benign_windows": 24,
+        "target_fpr": 0.0417,
+        "target_false_alerts_per_hour": 30.0
+      },
+      {
+        "calibrated_on_day": "Wednesday-14-02-2018",
+        "source_p95_z_threshold": 1.4461,
+        "evaluated_on_day": "Friday-02-03-2018",
+        "target_benign_windows": 38,
+        "target_fpr": 0.0,
+        "target_false_alerts_per_hour": 0.0
+      },
+      {
+        "calibrated_on_day": "Wednesday-14-02-2018",
+        "source_p95_z_threshold": 1.4461,
+        "evaluated_on_day": "Thursday-01-03-2018",
+        "target_benign_windows": 219,
+        "target_fpr": 0.1005,
+        "target_false_alerts_per_hour": 72.33
+      },
+      {
+        "calibrated_on_day": "Wednesday-14-02-2018",
+        "source_p95_z_threshold": 1.4461,
+        "evaluated_on_day": "Wednesday-14-02-2018",
+        "target_benign_windows": 24,
+        "target_fpr": 0.0833,
+        "target_false_alerts_per_hour": 60.0
+      }
+    ],
+    "fpr_drift_span_across_days": 0.0639,
+    "note": "Thresholds drift across capture days (benign FPR at pooled threshold ranges across days by 0.0639); per-day traffic baselines shift significantly in CIC-IDS-2018."
+  },
+  "cross_dataset_ctu13": {
+    "status": "pending",
+    "ctu_dir": "data/raw/ctu13",
+    "reason": "No local CTU-13 .binetflow/.csv files found; CTU-13 loader implemented and tested, cross-dataset evaluation marked pending."
+  }
+}

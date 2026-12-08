@@ -1,0 +1,44 @@
+{
+  "project": "World Model IDS (Network)",
+  "headline_model": "World Model (benign-only)",
+  "secondary_model": "World Model + supervised head",
+  "window_seconds": 5,
+  "lookahead_k3_seconds": 15,
+  "lookahead_k5_seconds": 25,
+  "datasets": [
+    "Friday-02-03-2018",
+    "Thursday-01-03-2018",
+    "Wednesday-14-02-2018"
+  ],
+  "total_flows_loaded": 119994,
+  "attack_labels_flow_level": {
+    "Benign": 88532,
+    "Infilteration": 11454,
+    "SSH-Bruteforce": 9832,
+    "Bot": 6406,
+    "FTP-BruteForce": 3770
+  },
+  "headline_metrics_k5": {
+    "pr_auc": 0.841,
+    "pr_auc_ci": [
+      0.6914,
+      0.9502
+    ],
+    "roc_auc": 0.7072,
+    "macro_f1": 0.3228,
+    "macro_f1_ci": [
+      0.1903,
+      0.4363
+    ],
+    "fpr": 0.0122,
+    "false_alerts_per_hour": 8.78,
+    "windows_by_class": {
+      "benign": 82,
+      "attack": 190,
+      "total": 272,
+      "attack_prevalence": 0.6985
+    }
+  },
+  "default_replay_id": "Thursday-01-03-2018_seg3_mixed_k5",
+  "ctu13_status": "pending"
+}

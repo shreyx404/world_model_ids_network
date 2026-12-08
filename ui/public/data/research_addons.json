@@ -1,0 +1,2810 @@
+{
+  "schema_version": "1.0",
+  "calibration": {
+    "validation_fit_only": true,
+    "summary_rows": [
+      {
+        "model": "World Model (benign-only, K=5)",
+        "score_kind": "benign_only_anomaly_score",
+        "test_roc_auc": 0.7072,
+        "raw_brier": 0.4885,
+        "raw_ece": 0.5438,
+        "platt_brier": 0.3616,
+        "platt_ece": 0.3593,
+        "isotonic_brier": 0.3343,
+        "isotonic_ece": 0.3505,
+        "defensible": false,
+        "recommendation": "Display raw divergence, z-divergence, and empirical benign-tail anomaly p-value; never label as calibrated infiltration probability."
+      },
+      {
+        "model": "World Model (benign-only, K=3)",
+        "score_kind": "benign_only_anomaly_score",
+        "test_roc_auc": 0.7015,
+        "raw_brier": 0.4529,
+        "raw_ece": 0.5097,
+        "platt_brier": 0.3602,
+        "platt_ece": 0.3579,
+        "isotonic_brier": 0.337,
+        "isotonic_ece": 0.3563,
+        "defensible": false,
+        "recommendation": "Display raw divergence, z-divergence, and empirical benign-tail anomaly p-value; never label as calibrated infiltration probability."
+      },
+      {
+        "model": "World Model + supervised head (K=5)",
+        "score_kind": "supervised_classifier_score",
+        "test_roc_auc": 0.2625,
+        "raw_brier": 0.6278,
+        "raw_ece": 0.6596,
+        "platt_brier": 0.4464,
+        "platt_ece": 0.5154,
+        "isotonic_brier": 0.4698,
+        "isotonic_ece": 0.5084,
+        "defensible": false,
+        "recommendation": "Probability calibration is unreliable on test shift (test ROC-AUC=0.263); treat score as uncalibrated risk signal only."
+      },
+      {
+        "model": "Logistic Regression",
+        "score_kind": "supervised_classifier_score",
+        "test_roc_auc": 0.3227,
+        "raw_brier": 0.4417,
+        "raw_ece": 0.4246,
+        "platt_brier": 0.3625,
+        "platt_ece": 0.3646,
+        "isotonic_brier": 0.3966,
+        "isotonic_ece": 0.4307,
+        "defensible": false,
+        "recommendation": "Probability calibration is unreliable on test shift (test ROC-AUC=0.323); treat score as uncalibrated risk signal only."
+      },
+      {
+        "model": "Plain LSTM (no rollout)",
+        "score_kind": "supervised_classifier_score",
+        "test_roc_auc": 0.2897,
+        "raw_brier": 0.691,
+        "raw_ece": 0.6883,
+        "platt_brier": 0.4688,
+        "platt_ece": 0.5037,
+        "isotonic_brier": 0.5139,
+        "isotonic_ece": 0.4951,
+        "defensible": false,
+        "recommendation": "Probability calibration is unreliable on test shift (test ROC-AUC=0.290); treat score as uncalibrated risk signal only."
+      }
+    ],
+    "experiments": [
+      {
+        "model": "World Model (benign-only, K=5)",
+        "score_kind": "benign_only_anomaly_score",
+        "test_roc_auc": 0.7072,
+        "uncalibrated": {
+          "brier_score": 0.4885,
+          "ece": 0.5438,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 142,
+              "mean_predicted": 0.0401,
+              "fraction_positive": 0.5845
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 61,
+              "mean_predicted": 0.1388,
+              "fraction_positive": 0.7049
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 24,
+              "mean_predicted": 0.2544,
+              "fraction_positive": 0.875
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 14,
+              "mean_predicted": 0.344,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 13,
+              "mean_predicted": 0.4484,
+              "fraction_positive": 0.9231
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 2,
+              "mean_predicted": 0.5655,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 9,
+              "mean_predicted": 0.6584,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 1,
+              "mean_predicted": 0.7106,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 4,
+              "mean_predicted": 0.8253,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 2,
+              "mean_predicted": 0.9559,
+              "fraction_positive": 0.5
+            }
+          ]
+        },
+        "validation_fit_count": 276,
+        "test_eval_count": 272,
+        "benign_tail_anomaly": {
+          "note": "Empirical benign-tail p-value P(Z_benign >= z); measures anomaly surprise against benign validation, NOT infiltration probability.",
+          "mean_benign_pvalue": 0.7064,
+          "mean_attack_pvalue": 0.4789,
+          "surprise_mean_benign": 0.2936,
+          "surprise_mean_attack": 0.5211,
+          "calibration_status": "empirical_anomaly_surprise_only"
+        },
+        "platt_calibrated": {
+          "brier_score": 0.3616,
+          "ece": 0.3593,
+          "brier_delta": -0.1269,
+          "ece_delta": -0.1845,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 1,
+              "mean_predicted": 0.0984,
+              "fraction_positive": 0.0
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 17,
+              "mean_predicted": 0.158,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 41,
+              "mean_predicted": 0.2619,
+              "fraction_positive": 0.9024
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 209,
+              "mean_predicted": 0.3701,
+              "fraction_positive": 0.6364
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 4,
+              "mean_predicted": 0.4004,
+              "fraction_positive": 0.75
+            }
+          ]
+        },
+        "isotonic_calibrated": {
+          "brier_score": 0.3343,
+          "ece": 0.3505,
+          "brier_delta": -0.1542,
+          "ece_delta": -0.1933,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 1,
+              "mean_predicted": 0.0708,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 271,
+              "mean_predicted": 0.3491,
+              "fraction_positive": 0.6974
+            }
+          ]
+        },
+        "prevalence_sensitivity": [
+          {
+            "target_prevalence": 0.01,
+            "actual_prevalence": 0.012,
+            "n_samples": 83,
+            "uncalibrated_brier": 0.0345,
+            "platt_brier": 0.1412
+          },
+          {
+            "target_prevalence": 0.05,
+            "actual_prevalence": 0.0465,
+            "n_samples": 86,
+            "uncalibrated_brier": 0.0603,
+            "platt_brier": 0.1512
+          },
+          {
+            "target_prevalence": 0.1,
+            "actual_prevalence": 0.0989,
+            "n_samples": 91,
+            "uncalibrated_brier": 0.0864,
+            "platt_brier": 0.1707
+          }
+        ],
+        "by_category": [
+          {
+            "category": "Benign",
+            "count": 82,
+            "mean_raw_score": 0.0834,
+            "positive_rate": 0.0
+          },
+          {
+            "category": "Bot",
+            "count": 16,
+            "mean_raw_score": 0.0416,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "Infilteration",
+            "count": 150,
+            "mean_raw_score": 0.2367,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "SSH-Bruteforce",
+            "count": 24,
+            "mean_raw_score": 0.0371,
+            "positive_rate": 1.0
+          }
+        ],
+        "probability_calibration_defensible": false,
+        "honest_recommendation": "Display raw divergence, z-divergence, and empirical benign-tail anomaly p-value; never label as calibrated infiltration probability."
+      },
+      {
+        "model": "World Model (benign-only, K=3)",
+        "score_kind": "benign_only_anomaly_score",
+        "test_roc_auc": 0.7015,
+        "uncalibrated": {
+          "brier_score": 0.4529,
+          "ece": 0.5097,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 119,
+              "mean_predicted": 0.0487,
+              "fraction_positive": 0.5378
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 58,
+              "mean_predicted": 0.1455,
+              "fraction_positive": 0.7241
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 40,
+              "mean_predicted": 0.2471,
+              "fraction_positive": 0.875
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 18,
+              "mean_predicted": 0.3488,
+              "fraction_positive": 0.7778
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 11,
+              "mean_predicted": 0.454,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 9,
+              "mean_predicted": 0.5509,
+              "fraction_positive": 0.8889
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 6,
+              "mean_predicted": 0.6517,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 6,
+              "mean_predicted": 0.7467,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 3,
+              "mean_predicted": 0.8307,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 2,
+              "mean_predicted": 0.9414,
+              "fraction_positive": 0.5
+            }
+          ]
+        },
+        "validation_fit_count": 276,
+        "test_eval_count": 272,
+        "benign_tail_anomaly": {
+          "note": "Empirical benign-tail p-value P(Z_benign >= z); measures anomaly surprise against benign validation, NOT infiltration probability.",
+          "mean_benign_pvalue": 0.7033,
+          "mean_attack_pvalue": 0.4721,
+          "surprise_mean_benign": 0.2967,
+          "surprise_mean_attack": 0.5279,
+          "calibration_status": "empirical_anomaly_surprise_only"
+        },
+        "platt_calibrated": {
+          "brier_score": 0.3602,
+          "ece": 0.3579,
+          "brier_delta": -0.0927,
+          "ece_delta": -0.1518,
+          "reliability_bins": [
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 15,
+              "mean_predicted": 0.1669,
+              "fraction_positive": 0.9333
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 42,
+              "mean_predicted": 0.258,
+              "fraction_positive": 0.881
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 186,
+              "mean_predicted": 0.3636,
+              "fraction_positive": 0.672
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 29,
+              "mean_predicted": 0.4026,
+              "fraction_positive": 0.4828
+            }
+          ]
+        },
+        "isotonic_calibrated": {
+          "brier_score": 0.337,
+          "ece": 0.3563,
+          "brier_delta": -0.1159,
+          "ece_delta": -0.1534,
+          "reliability_bins": [
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 270,
+              "mean_predicted": 0.3455,
+              "fraction_positive": 0.7
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 1,
+              "mean_predicted": 0.8183,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 1,
+              "mean_predicted": 1.0,
+              "fraction_positive": 0.0
+            }
+          ]
+        },
+        "prevalence_sensitivity": [
+          {
+            "target_prevalence": 0.01,
+            "actual_prevalence": 0.012,
+            "n_samples": 83,
+            "uncalibrated_brier": 0.0428,
+            "platt_brier": 0.1411
+          },
+          {
+            "target_prevalence": 0.05,
+            "actual_prevalence": 0.0465,
+            "n_samples": 86,
+            "uncalibrated_brier": 0.0669,
+            "platt_brier": 0.1509
+          },
+          {
+            "target_prevalence": 0.1,
+            "actual_prevalence": 0.0989,
+            "n_samples": 91,
+            "uncalibrated_brier": 0.0933,
+            "platt_brier": 0.1689
+          }
+        ],
+        "by_category": [
+          {
+            "category": "Benign",
+            "count": 82,
+            "mean_raw_score": 0.112,
+            "positive_rate": 0.0
+          },
+          {
+            "category": "Bot",
+            "count": 16,
+            "mean_raw_score": 0.0564,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "Infilteration",
+            "count": 150,
+            "mean_raw_score": 0.2778,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "SSH-Bruteforce",
+            "count": 24,
+            "mean_raw_score": 0.057,
+            "positive_rate": 1.0
+          }
+        ],
+        "probability_calibration_defensible": false,
+        "honest_recommendation": "Display raw divergence, z-divergence, and empirical benign-tail anomaly p-value; never label as calibrated infiltration probability."
+      },
+      {
+        "model": "World Model + supervised head (K=5)",
+        "score_kind": "supervised_classifier_score",
+        "test_roc_auc": 0.2625,
+        "uncalibrated": {
+          "brier_score": 0.6278,
+          "ece": 0.6596,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 148,
+              "mean_predicted": 0.0512,
+              "fraction_positive": 0.8581
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 33,
+              "mean_predicted": 0.1399,
+              "fraction_positive": 0.8485
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 10,
+              "mean_predicted": 0.2425,
+              "fraction_positive": 0.7
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 7,
+              "mean_predicted": 0.3372,
+              "fraction_positive": 0.5714
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 13,
+              "mean_predicted": 0.4447,
+              "fraction_positive": 0.3077
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 9,
+              "mean_predicted": 0.5494,
+              "fraction_positive": 0.2222
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 11,
+              "mean_predicted": 0.6543,
+              "fraction_positive": 0.2727
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 10,
+              "mean_predicted": 0.7565,
+              "fraction_positive": 0.3
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 6,
+              "mean_predicted": 0.8621,
+              "fraction_positive": 0.0
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 25,
+              "mean_predicted": 0.9499,
+              "fraction_positive": 0.48
+            }
+          ]
+        },
+        "validation_fit_count": 276,
+        "test_eval_count": 272,
+        "platt_calibrated": {
+          "brier_score": 0.4464,
+          "ece": 0.5154,
+          "brier_delta": -0.1814,
+          "ece_delta": -0.1442,
+          "reliability_bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 180,
+              "mean_predicted": 0.2343,
+              "fraction_positive": 0.8556
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 17,
+              "mean_predicted": 0.3495,
+              "fraction_positive": 0.6471
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 14,
+              "mean_predicted": 0.4585,
+              "fraction_positive": 0.3571
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 13,
+              "mean_predicted": 0.5509,
+              "fraction_positive": 0.2308
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 17,
+              "mean_predicted": 0.6463,
+              "fraction_positive": 0.2941
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 31,
+              "mean_predicted": 0.766,
+              "fraction_positive": 0.3871
+            }
+          ]
+        },
+        "isotonic_calibrated": {
+          "brier_score": 0.4698,
+          "ece": 0.5084,
+          "brier_delta": -0.158,
+          "ece_delta": -0.1512,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 10,
+              "mean_predicted": 0.0119,
+              "fraction_positive": 0.8
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 66,
+              "mean_predicted": 0.166,
+              "fraction_positive": 0.8182
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 19,
+              "mean_predicted": 0.2,
+              "fraction_positive": 0.8947
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 139,
+              "mean_predicted": 0.317,
+              "fraction_positive": 0.6978
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 1,
+              "mean_predicted": 0.5782,
+              "fraction_positive": 0.0
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 6,
+              "mean_predicted": 0.6606,
+              "fraction_positive": 0.3333
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 2,
+              "mean_predicted": 0.8333,
+              "fraction_positive": 0.0
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 29,
+              "mean_predicted": 1.0,
+              "fraction_positive": 0.4138
+            }
+          ]
+        },
+        "prevalence_sensitivity": [
+          {
+            "target_prevalence": 0.01,
+            "actual_prevalence": 0.012,
+            "n_samples": 83,
+            "uncalibrated_brier": 0.3454,
+            "platt_brier": 0.2844
+          },
+          {
+            "target_prevalence": 0.05,
+            "actual_prevalence": 0.0465,
+            "n_samples": 86,
+            "uncalibrated_brier": 0.3582,
+            "platt_brier": 0.2918
+          },
+          {
+            "target_prevalence": 0.1,
+            "actual_prevalence": 0.0989,
+            "n_samples": 91,
+            "uncalibrated_brier": 0.3788,
+            "platt_brier": 0.3034
+          }
+        ],
+        "by_category": [
+          {
+            "category": "Benign",
+            "count": 82,
+            "mean_raw_score": 0.4771,
+            "positive_rate": 0.0
+          },
+          {
+            "category": "Bot",
+            "count": 16,
+            "mean_raw_score": 0.8898,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "Infilteration",
+            "count": 150,
+            "mean_raw_score": 0.1064,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "SSH-Bruteforce",
+            "count": 24,
+            "mean_raw_score": 0.0865,
+            "positive_rate": 1.0
+          }
+        ],
+        "probability_calibration_defensible": false,
+        "honest_recommendation": "Probability calibration is unreliable on test shift (test ROC-AUC=0.263); treat score as uncalibrated risk signal only."
+      },
+      {
+        "model": "Logistic Regression",
+        "score_kind": "supervised_classifier_score",
+        "test_roc_auc": 0.3227,
+        "uncalibrated": {
+          "brier_score": 0.4417,
+          "ece": 0.4246,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 44,
+              "mean_predicted": 0.0572,
+              "fraction_positive": 0.9318
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 38,
+              "mean_predicted": 0.1437,
+              "fraction_positive": 0.7368
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 37,
+              "mean_predicted": 0.2349,
+              "fraction_positive": 0.7568
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 29,
+              "mean_predicted": 0.3384,
+              "fraction_positive": 0.8966
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 27,
+              "mean_predicted": 0.4432,
+              "fraction_positive": 0.5185
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 33,
+              "mean_predicted": 0.5515,
+              "fraction_positive": 0.5758
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 16,
+              "mean_predicted": 0.6587,
+              "fraction_positive": 0.5
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 21,
+              "mean_predicted": 0.7408,
+              "fraction_positive": 0.381
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 17,
+              "mean_predicted": 0.8538,
+              "fraction_positive": 0.5294
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 10,
+              "mean_predicted": 0.9541,
+              "fraction_positive": 0.9
+            }
+          ]
+        },
+        "validation_fit_count": 276,
+        "test_eval_count": 272,
+        "platt_calibrated": {
+          "brier_score": 0.3625,
+          "ece": 0.3646,
+          "brier_delta": -0.0792,
+          "ece_delta": -0.06,
+          "reliability_bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 112,
+              "mean_predicted": 0.2733,
+              "fraction_positive": 0.8304
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 108,
+              "mean_predicted": 0.3476,
+              "fraction_positive": 0.6481
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 52,
+              "mean_predicted": 0.436,
+              "fraction_positive": 0.5192
+            }
+          ]
+        },
+        "isotonic_calibrated": {
+          "brier_score": 0.3966,
+          "ece": 0.4307,
+          "brier_delta": -0.0451,
+          "ece_delta": 0.0061,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 1,
+              "mean_predicted": 0.0893,
+              "fraction_positive": 0.0
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 244,
+              "mean_predicted": 0.2433,
+              "fraction_positive": 0.7049
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 5,
+              "mean_predicted": 0.456,
+              "fraction_positive": 0.2
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 6,
+              "mean_predicted": 0.5,
+              "fraction_positive": 0.6667
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 4,
+              "mean_predicted": 0.875,
+              "fraction_positive": 0.5
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 12,
+              "mean_predicted": 0.9697,
+              "fraction_positive": 0.9167
+            }
+          ]
+        },
+        "prevalence_sensitivity": [
+          {
+            "target_prevalence": 0.01,
+            "actual_prevalence": 0.012,
+            "n_samples": 83,
+            "uncalibrated_brier": 0.3149,
+            "platt_brier": 0.137
+          },
+          {
+            "target_prevalence": 0.05,
+            "actual_prevalence": 0.0465,
+            "n_samples": 86,
+            "uncalibrated_brier": 0.3294,
+            "platt_brier": 0.1505
+          },
+          {
+            "target_prevalence": 0.1,
+            "actual_prevalence": 0.0989,
+            "n_samples": 91,
+            "uncalibrated_brier": 0.3148,
+            "platt_brier": 0.1613
+          }
+        ],
+        "by_category": [
+          {
+            "category": "Benign",
+            "count": 82,
+            "mean_raw_score": 0.4997,
+            "positive_rate": 0.0
+          },
+          {
+            "category": "Bot",
+            "count": 16,
+            "mean_raw_score": 0.8821,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "Infilteration",
+            "count": 150,
+            "mean_raw_score": 0.3294,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "SSH-Bruteforce",
+            "count": 24,
+            "mean_raw_score": 0.096,
+            "positive_rate": 1.0
+          }
+        ],
+        "probability_calibration_defensible": false,
+        "honest_recommendation": "Probability calibration is unreliable on test shift (test ROC-AUC=0.323); treat score as uncalibrated risk signal only."
+      },
+      {
+        "model": "Plain LSTM (no rollout)",
+        "score_kind": "supervised_classifier_score",
+        "test_roc_auc": 0.2897,
+        "uncalibrated": {
+          "brier_score": 0.691,
+          "ece": 0.6883,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 201,
+              "mean_predicted": 0.0059,
+              "fraction_positive": 0.7811
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 6,
+              "mean_predicted": 0.1481,
+              "fraction_positive": 0.6667
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 5,
+              "mean_predicted": 0.2375,
+              "fraction_positive": 0.2
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 4,
+              "mean_predicted": 0.4399,
+              "fraction_positive": 0.5
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 1,
+              "mean_predicted": 0.5243,
+              "fraction_positive": 0.0
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 2,
+              "mean_predicted": 0.6535,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 9,
+              "mean_predicted": 0.834,
+              "fraction_positive": 0.6667
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 44,
+              "mean_predicted": 0.9804,
+              "fraction_positive": 0.4091
+            }
+          ]
+        },
+        "validation_fit_count": 276,
+        "test_eval_count": 272,
+        "platt_calibrated": {
+          "brier_score": 0.4688,
+          "ece": 0.5037,
+          "brier_delta": -0.2222,
+          "ece_delta": -0.1846,
+          "reliability_bins": [
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 188,
+              "mean_predicted": 0.1846,
+              "fraction_positive": 0.7979
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 23,
+              "mean_predicted": 0.2325,
+              "fraction_positive": 0.5217
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 3,
+              "mean_predicted": 0.363,
+              "fraction_positive": 0.3333
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 3,
+              "mean_predicted": 0.4336,
+              "fraction_positive": 0.3333
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 2,
+              "mean_predicted": 0.538,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 11,
+              "mean_predicted": 0.6558,
+              "fraction_positive": 0.6364
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 42,
+              "mean_predicted": 0.7272,
+              "fraction_positive": 0.4048
+            }
+          ]
+        },
+        "isotonic_calibrated": {
+          "brier_score": 0.5139,
+          "ece": 0.4951,
+          "brier_delta": -0.1771,
+          "ece_delta": -0.1932,
+          "reliability_bins": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.1,
+              "count": 49,
+              "mean_predicted": 0.017,
+              "fraction_positive": 0.8367
+            },
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 128,
+              "mean_predicted": 0.1621,
+              "fraction_positive": 0.7812
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 1,
+              "mean_predicted": 0.3333,
+              "fraction_positive": 1.0
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 58,
+              "mean_predicted": 0.5261,
+              "fraction_positive": 0.5517
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 2,
+              "mean_predicted": 0.6667,
+              "fraction_positive": 0.5
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 5,
+              "mean_predicted": 0.7637,
+              "fraction_positive": 0.6
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 29,
+              "mean_predicted": 0.8257,
+              "fraction_positive": 0.4138
+            }
+          ]
+        },
+        "prevalence_sensitivity": [
+          {
+            "target_prevalence": 0.01,
+            "actual_prevalence": 0.012,
+            "n_samples": 83,
+            "uncalibrated_brier": 0.3482,
+            "platt_brier": 0.2183
+          },
+          {
+            "target_prevalence": 0.05,
+            "actual_prevalence": 0.0465,
+            "n_samples": 86,
+            "uncalibrated_brier": 0.3609,
+            "platt_brier": 0.2288
+          },
+          {
+            "target_prevalence": 0.1,
+            "actual_prevalence": 0.0989,
+            "n_samples": 91,
+            "uncalibrated_brier": 0.3839,
+            "platt_brier": 0.2453
+          }
+        ],
+        "by_category": [
+          {
+            "category": "Benign",
+            "count": 82,
+            "mean_raw_score": 0.378,
+            "positive_rate": 0.0
+          },
+          {
+            "category": "Bot",
+            "count": 16,
+            "mean_raw_score": 0.9877,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "Infilteration",
+            "count": 150,
+            "mean_raw_score": 0.0433,
+            "positive_rate": 1.0
+          },
+          {
+            "category": "SSH-Bruteforce",
+            "count": 24,
+            "mean_raw_score": 0.1753,
+            "positive_rate": 1.0
+          }
+        ],
+        "probability_calibration_defensible": false,
+        "honest_recommendation": "Probability calibration is unreliable on test shift (test ROC-AUC=0.290); treat score as uncalibrated risk signal only."
+      }
+    ]
+  },
+  "prevalence_sweep_k5": [
+    {
+      "regime": "1%",
+      "n_benign": 82,
+      "n_attack": 1,
+      "actual_prevalence": 0.012,
+      "roc_auc": 0.1463,
+      "pr_auc": 0.0141,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0122,
+      "false_alerts_per_hour": 8.78
+    },
+    {
+      "regime": "5%",
+      "n_benign": 82,
+      "n_attack": 4,
+      "actual_prevalence": 0.0465,
+      "roc_auc": 0.4665,
+      "pr_auc": 0.1205,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0122,
+      "false_alerts_per_hour": 8.78
+    },
+    {
+      "regime": "10%",
+      "n_benign": 82,
+      "n_attack": 9,
+      "actual_prevalence": 0.0989,
+      "roc_auc": 0.7371,
+      "pr_auc": 0.3374,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0122,
+      "false_alerts_per_hour": 8.78
+    },
+    {
+      "regime": "original_test",
+      "n_benign": 82,
+      "n_attack": 190,
+      "actual_prevalence": 0.6985,
+      "roc_auc": 0.7072,
+      "pr_auc": 0.841,
+      "precision": 0.9444,
+      "recall": 0.0895,
+      "fpr": 0.0122,
+      "false_alerts_per_hour": 8.78
+    }
+  ],
+  "threshold_sensitivity": {
+    "policies": {
+      "original_calibrated": {
+        "threshold": 0.5,
+        "source": "model_checkpoint_p95_benign_calibration"
+      },
+      "validation_macro_f1_optimal": {
+        "threshold": 0.15,
+        "val_macro_f1": 0.4303,
+        "val_fpr": 0.3389,
+        "source": "validation_split_only"
+      },
+      "validation_low_fpr_2pct": {
+        "threshold": 0.7,
+        "val_recall": 0.0104,
+        "val_fpr": 0.0167,
+        "source": "validation_split_only"
+      }
+    },
+    "curve_k5": [
+      {
+        "threshold": 0.05,
+        "precision": 0.7849,
+        "recall": 0.7105,
+        "macro_f1": 0.6202,
+        "fpr": 0.4512,
+        "false_alerts_per_hour": 324.88,
+        "tp": 135,
+        "fp": 37,
+        "tn": 45,
+        "fn": 55,
+        "total_episodes": 4,
+        "detected_episodes": 3,
+        "missed_episodes": 1,
+        "median_delay_windows": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.8231,
+        "recall": 0.5632,
+        "macro_f1": 0.5978,
+        "fpr": 0.2805,
+        "false_alerts_per_hour": 201.95,
+        "tp": 107,
+        "fp": 23,
+        "tn": 59,
+        "fn": 83,
+        "total_episodes": 4,
+        "detected_episodes": 3,
+        "missed_episodes": 1,
+        "median_delay_windows": 0.0
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.8953,
+        "recall": 0.4053,
+        "macro_f1": 0.5514,
+        "fpr": 0.1098,
+        "false_alerts_per_hour": 79.02,
+        "tp": 77,
+        "fp": 9,
+        "tn": 73,
+        "fn": 113,
+        "total_episodes": 4,
+        "detected_episodes": 2,
+        "missed_episodes": 2,
+        "median_delay_windows": 3.0
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.9275,
+        "recall": 0.3368,
+        "macro_f1": 0.5173,
+        "fpr": 0.061,
+        "false_alerts_per_hour": 43.9,
+        "tp": 64,
+        "fp": 5,
+        "tn": 77,
+        "fn": 126,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.9153,
+        "recall": 0.2842,
+        "macro_f1": 0.4779,
+        "fpr": 0.061,
+        "false_alerts_per_hour": 43.9,
+        "tp": 54,
+        "fp": 5,
+        "tn": 77,
+        "fn": 136,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.9556,
+        "recall": 0.2263,
+        "macro_f1": 0.4419,
+        "fpr": 0.0244,
+        "false_alerts_per_hour": 17.56,
+        "tp": 43,
+        "fp": 2,
+        "tn": 80,
+        "fn": 147,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.9444,
+        "recall": 0.1789,
+        "macro_f1": 0.402,
+        "fpr": 0.0244,
+        "false_alerts_per_hour": 17.56,
+        "tp": 34,
+        "fp": 2,
+        "tn": 80,
+        "fn": 156,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.9355,
+        "recall": 0.1526,
+        "macro_f1": 0.3789,
+        "fpr": 0.0244,
+        "false_alerts_per_hour": 17.56,
+        "tp": 29,
+        "fp": 2,
+        "tn": 80,
+        "fn": 161,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.9167,
+        "recall": 0.1158,
+        "macro_f1": 0.3452,
+        "fpr": 0.0244,
+        "false_alerts_per_hour": 17.56,
+        "tp": 22,
+        "fp": 2,
+        "tn": 80,
+        "fn": 168,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9444,
+        "recall": 0.0895,
+        "macro_f1": 0.3228,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 17,
+        "fp": 1,
+        "tn": 81,
+        "fn": 173,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9444,
+        "recall": 0.0895,
+        "macro_f1": 0.3228,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 17,
+        "fp": 1,
+        "tn": 81,
+        "fn": 173,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9375,
+        "recall": 0.0789,
+        "macro_f1": 0.3125,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 15,
+        "fp": 1,
+        "tn": 81,
+        "fn": 175,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9167,
+        "recall": 0.0579,
+        "macro_f1": 0.2913,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 11,
+        "fp": 1,
+        "tn": 81,
+        "fn": 179,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.8571,
+        "recall": 0.0316,
+        "macro_f1": 0.2639,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 6,
+        "fp": 1,
+        "tn": 81,
+        "fn": 184,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.8333,
+        "recall": 0.0263,
+        "macro_f1": 0.2583,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 5,
+        "fp": 1,
+        "tn": 81,
+        "fn": 185,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.8333,
+        "recall": 0.0263,
+        "macro_f1": 0.2583,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 5,
+        "fp": 1,
+        "tn": 81,
+        "fn": 185,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "precision": 0.6667,
+        "recall": 0.0105,
+        "macro_f1": 0.2411,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 2,
+        "fp": 1,
+        "tn": 81,
+        "fn": 188,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "precision": 0.5,
+        "recall": 0.0053,
+        "macro_f1": 0.2353,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 1,
+        "fp": 1,
+        "tn": 81,
+        "fn": 189,
+        "total_episodes": 4,
+        "detected_episodes": 1,
+        "missed_episodes": 3,
+        "median_delay_windows": 68.0
+      },
+      {
+        "threshold": 0.95,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.2295,
+        "fpr": 0.0122,
+        "false_alerts_per_hour": 8.78,
+        "tp": 0,
+        "fp": 1,
+        "tn": 81,
+        "fn": 190,
+        "total_episodes": 4,
+        "detected_episodes": 0,
+        "missed_episodes": 4,
+        "median_delay_windows": null
+      }
+    ]
+  },
+  "drift_monitoring": {
+    "benign_only_comparison": true,
+    "days": [
+      "Friday-02-03-2018",
+      "Thursday-01-03-2018",
+      "Wednesday-14-02-2018"
+    ],
+    "pairwise_day_drift": [
+      {
+        "pair": "Friday-02-03-2018__vs__Thursday-01-03-2018",
+        "ref_day": "Friday-02-03-2018",
+        "cur_day": "Thursday-01-03-2018",
+        "n_ref_windows": 110,
+        "n_cur_windows": 451,
+        "mean_psi": 1.0275,
+        "high_drift_features": 27,
+        "top_feature": "psh_flag_cnt_sum",
+        "top_feature_psi": 3.2292,
+        "top_feature_ks": 0.7612,
+        "top_feature_jsd": 0.4587
+      },
+      {
+        "pair": "Friday-02-03-2018__vs__Wednesday-14-02-2018",
+        "ref_day": "Friday-02-03-2018",
+        "cur_day": "Wednesday-14-02-2018",
+        "n_ref_windows": 110,
+        "n_cur_windows": 97,
+        "mean_psi": 1.2347,
+        "high_drift_features": 30,
+        "top_feature": "rst_flag_cnt_sum",
+        "top_feature_psi": 7.3772,
+        "top_feature_ks": 0.8733,
+        "top_feature_jsd": 0.6094
+      },
+      {
+        "pair": "Thursday-01-03-2018__vs__Wednesday-14-02-2018",
+        "ref_day": "Thursday-01-03-2018",
+        "cur_day": "Wednesday-14-02-2018",
+        "n_ref_windows": 451,
+        "n_cur_windows": 97,
+        "mean_psi": 1.2141,
+        "high_drift_features": 30,
+        "top_feature": "flow_iat_max_max",
+        "top_feature_psi": 4.7963,
+        "top_feature_ks": 0.5572,
+        "top_feature_jsd": 0.1447
+      }
+    ],
+    "detailed_pairs": {
+      "Friday-02-03-2018__vs__Thursday-01-03-2018": {
+        "ref_label": "Friday-02-03-2018",
+        "cur_label": "Thursday-01-03-2018",
+        "mean_psi": 1.0275,
+        "high_drift_features_count": 27,
+        "top_drifting_features": [
+          {
+            "feature": "psh_flag_cnt_sum",
+            "psi": 3.2292,
+            "ks_stat": 0.7612,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4587,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 66.1,
+            "cur_mean": 16.8936,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "flow_iat_max_max",
+            "psi": 3.1836,
+            "ks_stat": 0.6468,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4638,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 91940909.0909,
+            "cur_mean": 73762804.4479,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "rst_flag_cnt_sum",
+            "psi": 2.8661,
+            "ks_stat": 0.6639,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4519,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 22.0636,
+            "cur_mean": 11.1707,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "totlen_fwd_bytes_sum",
+            "psi": 2.4667,
+            "ks_stat": 0.7067,
+            "ks_pvalue": 0.0,
+            "jsd": 0.322,
+            "out_of_range_clip_rate": 0.0044,
+            "ref_mean": 75907.9636,
+            "cur_mean": 19901.8692,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "ack_flag_cnt_sum",
+            "psi": 2.4312,
+            "ks_stat": 0.5144,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4682,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 47.4,
+            "cur_mean": 13.255,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "tot_fwd_pkts_sum",
+            "psi": 2.2753,
+            "ks_stat": 0.6694,
+            "ks_pvalue": 0.0,
+            "jsd": 0.2047,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 1310.5636,
+            "cur_mean": 506.49,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "tot_bwd_pkts_sum",
+            "psi": 2.2376,
+            "ks_stat": 0.6463,
+            "ks_pvalue": 0.0,
+            "jsd": 0.1667,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 2176.1091,
+            "cur_mean": 815.8226,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "dst_port_nunique",
+            "psi": 2.2299,
+            "ks_stat": 0.4756,
+            "ks_pvalue": 0.0,
+            "jsd": 0.5085,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 32.0455,
+            "cur_mean": 14.0887,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "totlen_bwd_bytes_sum",
+            "psi": 2.1933,
+            "ks_stat": 0.622,
+            "ks_pvalue": 0.0,
+            "jsd": 0.1314,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 2210629.9,
+            "cur_mean": 927331.0732,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "flow_count",
+            "psi": 1.8862,
+            "ks_stat": 0.5918,
+            "ks_pvalue": 0.0,
+            "jsd": 0.3015,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 176.4091,
+            "cur_mean": 52.4634,
+            "drift_severity": "high"
+          }
+        ]
+      },
+      "Friday-02-03-2018__vs__Wednesday-14-02-2018": {
+        "ref_label": "Friday-02-03-2018",
+        "cur_label": "Wednesday-14-02-2018",
+        "mean_psi": 1.2347,
+        "high_drift_features_count": 30,
+        "top_drifting_features": [
+          {
+            "feature": "rst_flag_cnt_sum",
+            "psi": 7.3772,
+            "ks_stat": 0.8733,
+            "ks_pvalue": 0.0,
+            "jsd": 0.6094,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 22.0636,
+            "cur_mean": 4.2371,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "flow_iat_max_max",
+            "psi": 6.7626,
+            "ks_stat": 0.3992,
+            "ks_pvalue": 0.0,
+            "jsd": 0.1447,
+            "out_of_range_clip_rate": 0.0206,
+            "ref_mean": 91940909.0909,
+            "cur_mean": 25979460357.7732,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "fwd_iat_mean_avg",
+            "psi": 3.3833,
+            "ks_stat": 0.517,
+            "ks_pvalue": 0.0,
+            "jsd": 0.0719,
+            "out_of_range_clip_rate": 0.0515,
+            "ref_mean": 8155877.1128,
+            "cur_mean": -3771071530.449,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "flow_iat_mean_avg",
+            "psi": 3.3452,
+            "ks_stat": 0.5079,
+            "ks_pvalue": 0.0,
+            "jsd": 0.0719,
+            "out_of_range_clip_rate": 0.0515,
+            "ref_mean": 7862095.6572,
+            "cur_mean": -3771396019.0423,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "well_known_port_frac",
+            "psi": 2.3516,
+            "ks_stat": 0.5375,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4993,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 0.5002,
+            "cur_mean": 0.7156,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "idle_mean_avg",
+            "psi": 2.2785,
+            "ks_stat": 0.4836,
+            "ks_pvalue": 0.0,
+            "jsd": 0.1251,
+            "out_of_range_clip_rate": 0.0825,
+            "ref_mean": 8110738.3033,
+            "cur_mean": 9872608083.8415,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "down_up_ratio_mean",
+            "psi": 1.9877,
+            "ks_stat": 0.4502,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4891,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 0.3804,
+            "cur_mean": 0.5419,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "syn_ack_ratio",
+            "psi": 1.7607,
+            "ks_stat": 0.2654,
+            "ks_pvalue": 0.00104,
+            "jsd": 0.3353,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 0.1179,
+            "cur_mean": 0.1298,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "tot_bwd_pkts_sum",
+            "psi": 1.3346,
+            "ks_stat": 0.1808,
+            "ks_pvalue": 0.058607,
+            "jsd": 0.1951,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 2176.1091,
+            "cur_mean": 1241.7938,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "active_mean_avg",
+            "psi": 1.0678,
+            "ks_stat": 0.1878,
+            "ks_pvalue": 0.044156,
+            "jsd": 0.2833,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 266800.6776,
+            "cur_mean": 95612.2568,
+            "drift_severity": "high"
+          }
+        ]
+      },
+      "Thursday-01-03-2018__vs__Wednesday-14-02-2018": {
+        "ref_label": "Thursday-01-03-2018",
+        "cur_label": "Wednesday-14-02-2018",
+        "mean_psi": 1.2141,
+        "high_drift_features_count": 30,
+        "top_drifting_features": [
+          {
+            "feature": "flow_iat_max_max",
+            "psi": 4.7963,
+            "ks_stat": 0.5572,
+            "ks_pvalue": 0.0,
+            "jsd": 0.1447,
+            "out_of_range_clip_rate": 0.0206,
+            "ref_mean": 73762804.4479,
+            "cur_mean": 25979460357.7732,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "psh_flag_cnt_sum",
+            "psi": 3.2341,
+            "ks_stat": 0.561,
+            "ks_pvalue": 0.0,
+            "jsd": 0.5223,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 16.8936,
+            "cur_mean": 63.1856,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "syn_ack_ratio",
+            "psi": 3.1935,
+            "ks_stat": 0.3833,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4675,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 0.2466,
+            "cur_mean": 0.1298,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "ack_flag_cnt_sum",
+            "psi": 3.0885,
+            "ks_stat": 0.5098,
+            "ks_pvalue": 0.0,
+            "jsd": 0.5184,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 13.255,
+            "cur_mean": 49.5361,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "flow_count",
+            "psi": 2.6341,
+            "ks_stat": 0.5284,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4839,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 52.4634,
+            "cur_mean": 187.1134,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "active_mean_avg",
+            "psi": 2.5094,
+            "ks_stat": 0.335,
+            "ks_pvalue": 0.0,
+            "jsd": 0.0818,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 1002158.3426,
+            "cur_mean": 95612.2568,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "totlen_bwd_bytes_sum",
+            "psi": 2.3883,
+            "ks_stat": 0.5023,
+            "ks_pvalue": 0.0,
+            "jsd": 0.0818,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 927331.0732,
+            "cur_mean": 934715.5979,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "tot_bwd_pkts_sum",
+            "psi": 2.2839,
+            "ks_stat": 0.4966,
+            "ks_pvalue": 0.0,
+            "jsd": 0.0818,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 815.8226,
+            "cur_mean": 1241.7938,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "totlen_fwd_bytes_sum",
+            "psi": 2.062,
+            "ks_stat": 0.5388,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4539,
+            "out_of_range_clip_rate": 0.0515,
+            "ref_mean": 19901.8692,
+            "cur_mean": 66927.8557,
+            "drift_severity": "high"
+          },
+          {
+            "feature": "dst_port_nunique",
+            "psi": 2.0573,
+            "ks_stat": 0.4451,
+            "ks_pvalue": 0.0,
+            "jsd": 0.4705,
+            "out_of_range_clip_rate": 0.0,
+            "ref_mean": 14.0887,
+            "cur_mean": 31.0515,
+            "drift_severity": "high"
+          }
+        ]
+      }
+    },
+    "separation_pillars": {
+      "data_drift": "Measured via feature PSI / KS / JSD across benign baseline days.",
+      "model_performance_drift": "Measured via cross-day benign FPR drift at a pooled threshold (see phase3 threshold_transfer).",
+      "anomalous_network_behaviour": "Measured causally within a capture day as normalised rollout divergence z_div >= threshold."
+    }
+  },
+  "stage_forecasting": {
+    "label": "EXPERIMENTAL STAGE FORECASTING",
+    "status": "experimental_secondary_only",
+    "supports_multi_stage_progression_claim": false,
+    "dataset_limitation": "CIC-IDS-2018 capture days contain isolated attack categories rather than full multi-step kill-chain campaigns. Attack-stage labels come from the approximate MITRE ATT&CK crosswalk, not campaign ground-truth telemetry. Retained strictly as an experimental auxiliary indicator separate from the benign-only divergence detector.",
+    "label_provenance_summary": {
+      "val_sequences": 256,
+      "test_sequences": 252,
+      "direct_benign_sequences": 72,
+      "weakly_supervised_crosswalk_sequences": 180,
+      "crosswalk_audit": [
+        {
+          "dataset_label": "Benign",
+          "tactic": "Benign",
+          "technique_id": "N/A",
+          "approximate": false,
+          "label_provenance": "Direct benign label"
+        },
+        {
+          "dataset_label": "Port Scan",
+          "tactic": "Reconnaissance",
+          "technique_id": "T1595",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "FTP-BruteForce",
+          "tactic": "Credential Access",
+          "technique_id": "T1110",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "SSH-Bruteforce",
+          "tactic": "Credential Access",
+          "technique_id": "T1110",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "Brute Force -Web",
+          "tactic": "Initial Access",
+          "technique_id": "T1190",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "Brute Force -XSS",
+          "tactic": "Initial Access",
+          "technique_id": "T1190",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "SQL Injection",
+          "tactic": "Initial Access",
+          "technique_id": "T1190",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "Infilteration",
+          "tactic": "Execution / Persistence",
+          "technique_id": "T1105",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "Bot",
+          "tactic": "Command and Control",
+          "technique_id": "T1071",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "Botnet",
+          "tactic": "Command and Control",
+          "technique_id": "T1071",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "DoS attacks-Hulk",
+          "tactic": "Impact",
+          "technique_id": "T1498",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "DoS attacks-SlowHTTPTest",
+          "tactic": "Impact",
+          "technique_id": "T1498",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "DDOS attack-HOIC",
+          "tactic": "Impact",
+          "technique_id": "T1498",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        },
+        {
+          "dataset_label": "DDOS attack-LOIC-UDP",
+          "tactic": "Impact",
+          "technique_id": "T1498",
+          "approximate": true,
+          "label_provenance": "Weakly supervised approximate ATT&CK crosswalk"
+        }
+      ]
+    },
+    "tactics": [
+      "Benign",
+      "Reconnaissance",
+      "Credential Access",
+      "Initial Access",
+      "Execution / Persistence",
+      "Command and Control",
+      "Impact"
+    ],
+    "evaluations": [
+      {
+        "variant": "World Model (benign-only, K=3 \u2014 untrained stage head)",
+        "horizon_k": 3,
+        "lookahead_seconds": 15,
+        "confidence_threshold": 0.55,
+        "abstention_rate": 1.0,
+        "mean_confidence": 0.1671,
+        "top1_accuracy": 0.0794,
+        "top2_accuracy": 0.1151,
+        "stage_macro_f1": 0.0765,
+        "stage_macro_f1_non_abstained": 0.0,
+        "temporal_stability_rate": 0.6773,
+        "predicted_transitions": 81,
+        "per_stage": [
+          {
+            "stage_id": 0,
+            "tactic": "Benign",
+            "support": 72,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 1,
+            "tactic": "Reconnaissance",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 2,
+            "tactic": "Credential Access",
+            "support": 19,
+            "precision": 0.2262,
+            "recall": 1.0
+          },
+          {
+            "stage_id": 3,
+            "tactic": "Initial Access",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 4,
+            "tactic": "Execution / Persistence",
+            "support": 145,
+            "precision": 1.0,
+            "recall": 0.0069
+          },
+          {
+            "stage_id": 5,
+            "tactic": "Command and Control",
+            "support": 16,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 6,
+            "tactic": "Impact",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            59
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            51,
+            0,
+            1,
+            0,
+            92
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "variant": "World Model (benign-only, K=5 \u2014 untrained stage head)",
+        "horizon_k": 5,
+        "lookahead_seconds": 25,
+        "confidence_threshold": 0.55,
+        "abstention_rate": 1.0,
+        "mean_confidence": 0.1656,
+        "top1_accuracy": 0.2103,
+        "top2_accuracy": 0.2341,
+        "stage_macro_f1": 0.0951,
+        "stage_macro_f1_non_abstained": 0.0,
+        "temporal_stability_rate": 0.5219,
+        "predicted_transitions": 120,
+        "per_stage": [
+          {
+            "stage_id": 0,
+            "tactic": "Benign",
+            "support": 72,
+            "precision": 0.351,
+            "recall": 0.7361
+          },
+          {
+            "stage_id": 1,
+            "tactic": "Reconnaissance",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 2,
+            "tactic": "Credential Access",
+            "support": 19,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 3,
+            "tactic": "Initial Access",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 4,
+            "tactic": "Execution / Persistence",
+            "support": 145,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 5,
+            "tactic": "Command and Control",
+            "support": 16,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 6,
+            "tactic": "Impact",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        ],
+        "confusion_matrix": [
+          [
+            53,
+            0,
+            2,
+            0,
+            0,
+            0,
+            17
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            75,
+            0,
+            25,
+            0,
+            0,
+            0,
+            45
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "variant": "World Model + supervised head (K=5 \u2014 approximate crosswalk)",
+        "horizon_k": 5,
+        "lookahead_seconds": 25,
+        "confidence_threshold": 0.55,
+        "abstention_rate": 0.1746,
+        "mean_confidence": 0.7995,
+        "top1_accuracy": 0.7063,
+        "top2_accuracy": 0.7302,
+        "stage_macro_f1": 0.5857,
+        "stage_macro_f1_non_abstained": 0.4615,
+        "temporal_stability_rate": 0.9761,
+        "predicted_transitions": 6,
+        "per_stage": [
+          {
+            "stage_id": 0,
+            "tactic": "Benign",
+            "support": 72,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 1,
+            "tactic": "Reconnaissance",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 2,
+            "tactic": "Credential Access",
+            "support": 19,
+            "precision": 0.9474,
+            "recall": 0.9474
+          },
+          {
+            "stage_id": 3,
+            "tactic": "Initial Access",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          {
+            "stage_id": 4,
+            "tactic": "Execution / Persistence",
+            "support": 145,
+            "precision": 0.7619,
+            "recall": 0.9931
+          },
+          {
+            "stage_id": 5,
+            "tactic": "Command and Control",
+            "support": 16,
+            "precision": 0.3636,
+            "recall": 1.0
+          },
+          {
+            "stage_id": 6,
+            "tactic": "Impact",
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            45,
+            27,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            144,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "shap_validation": {
+    "backend": "DeepExplainer",
+    "score_explained": "world_model_p_div",
+    "all_finite": true,
+    "feature_order_verified": true,
+    "repeatable": true,
+    "repeatability_max_diff": 0.0,
+    "additivity_residual": 0.08668,
+    "background_samples": 32,
+    "attribution_note": "Model-attribution evidence (not causal proof)."
+  },
+  "ctu13": {
+    "evaluation": {
+      "status": "pending",
+      "status_banner": "DATASET NOT PROVIDED \u2014 EVALUATION PENDING",
+      "ctu_dir": "data/raw/ctu13",
+      "reason": "No local CTU-13 .binetflow/.csv files found; CTU-13 loader implemented and tested, cross-dataset evaluation marked pending.",
+      "feature_compatibility": {
+        "source_dataset": "CTU-13 (.binetflow / .csv)",
+        "target_schema": "CIC-IDS-2018 35-dim 5-second state vector",
+        "total_mapped_groups": 7,
+        "supported_groups": 6,
+        "unsupported_dimensions": [
+          "flow_iat_std_avg",
+          "bwd_iat_mean_avg",
+          "bwd_iat_std_avg",
+          "pkt_len_std_avg",
+          "idle_mean_avg"
+        ],
+        "zero_shot_note": "Any CTU-13 evaluation MUST NOT fit a new scaler on CTU-13 test flows and must report missing IAT/idle dimensions transparently.",
+        "mappings": [
+          {
+            "source_field": "StartTime",
+            "target_feature": "Timestamp -> 5s Window Bin",
+            "transformation": "Timestamp truncation to 5s bins",
+            "mapping_confidence": "high",
+            "supported": true,
+            "notes": "Direct temporal alignment."
+          },
+          {
+            "source_field": "Dport",
+            "target_feature": "dst_port_nunique, well_known_port_frac",
+            "transformation": "Per-window unique count & <=1023 fraction",
+            "mapping_confidence": "high",
+            "supported": true,
+            "notes": "Hex/decimal ports coerced safely."
+          },
+          {
+            "source_field": "Proto",
+            "target_feature": "proto_tcp, proto_udp, proto_other",
+            "transformation": "TCP->6, UDP->17, else->other one-hot",
+            "mapping_confidence": "high",
+            "supported": true,
+            "notes": "Semantic match."
+          },
+          {
+            "source_field": "Dur",
+            "target_feature": "flow_duration_mean, flow_duration_max, active_mean_avg",
+            "transformation": "Seconds x 1e6 microseconds",
+            "mapping_confidence": "medium",
+            "supported": true,
+            "notes": "Active Mean approximated by total Dur."
+          },
+          {
+            "source_field": "TotPkts, SrcBytes, TotBytes",
+            "target_feature": "tot_fwd_pkts_sum, tot_bwd_pkts_sum, totlen_*_bytes_sum, down_up_ratio_mean, pkt_len_mean_avg",
+            "transformation": "Forward/backward byte split approximation",
+            "mapping_confidence": "medium",
+            "supported": true,
+            "notes": "Backward packets estimated via byte share ratio."
+          },
+          {
+            "source_field": "State",
+            "target_feature": "fin/syn/rst/psh/ack/urg_flag_cnt_sum, syn_ack_ratio",
+            "transformation": "Character scan (F/S/R/P/A/U) in Argus State",
+            "mapping_confidence": "medium",
+            "supported": true,
+            "notes": "Presence indicators rather than exact per-flow packet flag counts."
+          },
+          {
+            "source_field": "Unavailable (birectional packet timing)",
+            "target_feature": "flow_iat_std_avg, bwd_iat_mean_avg, bwd_iat_std_avg, pkt_len_std_avg, idle_mean_avg",
+            "transformation": "Defaults to 0.0 (unobservable in standard Argus binetflow)",
+            "mapping_confidence": "unsupported",
+            "supported": false,
+            "notes": "Cannot reconstruct intra-flow IAT dispersion or Idle Mean from summary binetflow records."
+          }
+        ]
+      }
+    },
+    "compatibility": {
+      "source_dataset": "CTU-13 (.binetflow / .csv)",
+      "target_schema": "CIC-IDS-2018 35-dim 5-second state vector",
+      "total_mapped_groups": 7,
+      "supported_groups": 6,
+      "unsupported_dimensions": [
+        "flow_iat_std_avg",
+        "bwd_iat_mean_avg",
+        "bwd_iat_std_avg",
+        "pkt_len_std_avg",
+        "idle_mean_avg"
+      ],
+      "zero_shot_note": "Any CTU-13 evaluation MUST NOT fit a new scaler on CTU-13 test flows and must report missing IAT/idle dimensions transparently.",
+      "mappings": [
+        {
+          "source_field": "StartTime",
+          "target_feature": "Timestamp -> 5s Window Bin",
+          "transformation": "Timestamp truncation to 5s bins",
+          "mapping_confidence": "high",
+          "supported": true,
+          "notes": "Direct temporal alignment."
+        },
+        {
+          "source_field": "Dport",
+          "target_feature": "dst_port_nunique, well_known_port_frac",
+          "transformation": "Per-window unique count & <=1023 fraction",
+          "mapping_confidence": "high",
+          "supported": true,
+          "notes": "Hex/decimal ports coerced safely."
+        },
+        {
+          "source_field": "Proto",
+          "target_feature": "proto_tcp, proto_udp, proto_other",
+          "transformation": "TCP->6, UDP->17, else->other one-hot",
+          "mapping_confidence": "high",
+          "supported": true,
+          "notes": "Semantic match."
+        },
+        {
+          "source_field": "Dur",
+          "target_feature": "flow_duration_mean, flow_duration_max, active_mean_avg",
+          "transformation": "Seconds x 1e6 microseconds",
+          "mapping_confidence": "medium",
+          "supported": true,
+          "notes": "Active Mean approximated by total Dur."
+        },
+        {
+          "source_field": "TotPkts, SrcBytes, TotBytes",
+          "target_feature": "tot_fwd_pkts_sum, tot_bwd_pkts_sum, totlen_*_bytes_sum, down_up_ratio_mean, pkt_len_mean_avg",
+          "transformation": "Forward/backward byte split approximation",
+          "mapping_confidence": "medium",
+          "supported": true,
+          "notes": "Backward packets estimated via byte share ratio."
+        },
+        {
+          "source_field": "State",
+          "target_feature": "fin/syn/rst/psh/ack/urg_flag_cnt_sum, syn_ack_ratio",
+          "transformation": "Character scan (F/S/R/P/A/U) in Argus State",
+          "mapping_confidence": "medium",
+          "supported": true,
+          "notes": "Presence indicators rather than exact per-flow packet flag counts."
+        },
+        {
+          "source_field": "Unavailable (birectional packet timing)",
+          "target_feature": "flow_iat_std_avg, bwd_iat_mean_avg, bwd_iat_std_avg, pkt_len_std_avg, idle_mean_avg",
+          "transformation": "Defaults to 0.0 (unobservable in standard Argus binetflow)",
+          "mapping_confidence": "unsupported",
+          "supported": false,
+          "notes": "Cannot reconstruct intra-flow IAT dispersion or Idle Mean from summary binetflow records."
+        }
+      ]
+    }
+  },
+  "pcap_extension": {
+    "status": "experimental_optional_extension",
+    "libraries_installed": {
+      "scapy": false,
+      "pyshark": false
+    },
+    "file_info": null,
+    "compatible_for_direct_world_model_inference": false,
+    "reason": "Raw packet streams require CICFlowMeter-compatible bidirectional flow reconstruction (Active Mean, Idle Mean, Flow/Fwd/Bwd IAT Std/Max/Min, Subflow stats) to populate the 35-dimensional state vector faithfully. Until verified flow assembly matches CIC-IDS-2018 feature semantics, use the CSV flow ingestion pipeline.",
+    "pipeline_stages": [
+      "PCAP -> Packet parse",
+      "Bidirectional 5-tuple flow assembly (future/external CICFlowMeter)",
+      "35-dim feature validation",
+      "Signed log1p + train z-score",
+      "5s windowing -> World Model K=3 / K=5"
+    ]
+  },
+  "manifest": {
+    "manifest_version": "1.0",
+    "experiment_id": "wm_ids_benchmark_v1",
+    "experiment_name": "World Model IDS (CIC-IDS-2018 5s Forecast Divergence & Add-Ons)",
+    "created_utc": "2026-12-07T21:16:56.729227+00:00",
+    "dataset_identity": "CSE-CIC-IDS2018 (3-day sample + optional full)",
+    "feature_schema_version": "cicids2018_35dim_v1",
+    "feature_schema_sha256": "16b479230b1bf6e9c2a0903fe8b1c45e8259503900ad260590b499e2c8c8cd60",
+    "preprocessing": {
+      "signed_log1p": true,
+      "train_only_zscore": true,
+      "clip_z": 5.0,
+      "window_seconds": 5,
+      "seq_len": 12,
+      "horizons": [
+        3,
+        5
+      ]
+    },
+    "model_architecture": "LSTMWorldModel (1-layer LSTM encoder-decoder, hidden_dim=32)",
+    "evaluation_split": "chronological_wed_thu_fri_5s",
+    "seed": 42,
+    "python_version": "3.14.2",
+    "sys_platform": "win32",
+    "git_commit": "4f0caef494bb5b5f2bcc85c6dc5c1cf1aebfb05c",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.0.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "torch": "2.15.0",
+      "shap": "0.54.1",
+      "fastapi": "0.165.2",
+      "streamlit": "1.68.0"
+    },
+    "provenance_note": "SHA-256 cryptographic hashes provide artifact provenance and tamper evidence (not blockchain consensus).",
+    "artifacts": {
+      "artifacts/checkpoints/world_model_benign_k3.pt": {
+        "sha256": "dba1cb8cea4b73e6fbe2ea721af38d833493ce9b96451bf99f97c80967bb9211",
+        "size_bytes": 124362
+      },
+      "artifacts/checkpoints/world_model_benign_k5.pt": {
+        "sha256": "dd3a59e186c970af7d9c48b412571a2ff34e61b4d43cb516666e48d3f7aa499e",
+        "size_bytes": 124362
+      },
+      "artifacts/checkpoints/world_model_k3.pt": {
+        "sha256": "a93f0386d7a34390e8e72c3bfe7c65ee3279d8d7ad003f2d1b3c3253025419ed",
+        "size_bytes": 124081
+      },
+      "artifacts/checkpoints/world_model_k5.pt": {
+        "sha256": "05e3160d4869fc609d85d8d3d332573665c8460c496333c2a6c6f1c1f245b8e8",
+        "size_bytes": 124081
+      },
+      "artifacts/checkpoints/world_model_supervised_k3.pt": {
+        "sha256": "a68ab6c3569d554e8c35769447d28de7ab188dd9b8d670491eae8c50796bedf1",
+        "size_bytes": 124550
+      },
+      "artifacts/checkpoints/world_model_supervised_k5.pt": {
+        "sha256": "5863138456892bff783d3a5a010502dc5575fe67f37ce96b11f8da1907c8c921",
+        "size_bytes": 124550
+      },
+      "artifacts/precomputed_replays.json": {
+        "sha256": "7349c90c6218c34db27d465862cb12c3963a0f7283ffa42d03964887b41c13ea",
+        "size_bytes": 539449
+      },
+      "artifacts/reports/phase1_summary.json": {
+        "sha256": "a8d5d8671214733a430bd1074ceab9adb8ebe83aca2f8486686a87e8d611f512",
+        "size_bytes": 2125
+      },
+      "artifacts/reports/phase1_window_ablation.json": {
+        "sha256": "3e03581a186c41e800b453bf85dabde9dec81b25c0e48653ddbd9cbd570215ce",
+        "size_bytes": 3129
+      },
+      "artifacts/reports/phase2_world_model_report.json": {
+        "sha256": "ad3bc12a8fb1332fb72ff1b93af2d08746b51a2c155f21e08d4b06301bc08ef7",
+        "size_bytes": 21781
+      },
+      "artifacts/reports/phase3_evaluation_report.json": {
+        "sha256": "89c499d28f7d26746573c5cb0e314c42d2dc305e8601a024d11fe2c2ac2165bd",
+        "size_bytes": 40549
+      },
+      "artifacts/reports/phase4_explainability_report.json": {
+        "sha256": "37c41415146effe1b64b655952e753814066dce9b0a1c0c685a6b2f9bbfe3591",
+        "size_bytes": 11946
+      },
+      "artifacts/reports/research_addons_report.json": {
+        "sha256": "ae9e98948dbae20fd84ab05b362dc8837ad03ce1228e33ed959f8daf68111ba3",
+        "size_bytes": 79494
+      },
+      "data/attack_crosswalk.json": {
+        "sha256": "1af50c1055a30a6f1a1997840a7f77ee92408c88d35e92195524be63c690883f",
+        "size_bytes": 5361
+      },
+      "data/processed/scaler_5s.npz": {
+        "sha256": "0e5b39451b7e0522233b86c143c950b931ffebc70f9431d51fc31ebfd7fb7c16",
+        "size_bytes": 8580
+      },
+      "data/processed/sequences_5s_k3_test.npz": {
+        "sha256": "ab85ddf0bed36b3c798c076eb86688ebeecdfa7d8c660ed7512d40f87076d044",
+        "size_bytes": 587344
+      },
+      "data/processed/sequences_5s_k3_train.npz": {
+        "sha256": "7191d987afc2aa92052b0ee078fa3a93a755bf3809a02804e6e40dc90a721cef",
+        "size_bytes": 1067020
+      },
+      "data/processed/sequences_5s_k3_val.npz": {
+        "sha256": "c222586c0c9e8ad295ec9f8a6ef1dd53de327aff5dc00dc84532277ab2273398",
+        "size_bytes": 596352
+      },
+      "data/processed/sequences_5s_k5_test.npz": {
+        "sha256": "0c3fb9b28f0398abb13defb627c5a1b2d6a4b7f1ec3c82fb56efbf6f40c33f11",
+        "size_bytes": 643920
+      },
+      "data/processed/sequences_5s_k5_train.npz": {
+        "sha256": "c861e05d1c6dcfe8d488458cb104a062fd669d2758d891f67c739b412a4c7c50",
+        "size_bytes": 1176452
+      },
+      "data/processed/sequences_5s_k5_val.npz": {
+        "sha256": "1ef815a961aa4e9084fa3dfbc1bfe7e49f6596d4ac0e3b65418f368166b80435",
+        "size_bytes": 654112
+      },
+      "data/processed/windows_5s_test.csv": {
+        "sha256": "c43bf6f76ff08ad1146a3f60d7d78290b28470edbe04fad51a3a76e5b008b197",
+        "size_bytes": 178248
+      },
+      "data/processed/windows_5s_train.csv": {
+        "sha256": "343f426d6577ffad7033f6b4d3620549d94fbc6b4e5704d8702cf2b15e506496",
+        "size_bytes": 298200
+      },
+      "data/processed/windows_5s_val.csv": {
+        "sha256": "4aa92b71012b695797f37d6750c3c326602d6e44217d3735a68beed281eba16a",
+        "size_bytes": 178188
+      },
+      "data/raw/cicids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv": {
+        "sha256": "d96f38e7496aba83475031e6fb8c6fdf1abf6aa1b71325a917798f3c7de93de1",
+        "size_bytes": 352368373
+      },
+      "data/raw/cicids2018/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv": {
+        "sha256": "b0534c5d7d8b41e03df71c6966c995d116a8ed28e61f377c8b14cdf5d28f4edf",
+        "size_bytes": 107842858
+      },
+      "data/raw/cicids2018/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv": {
+        "sha256": "acff8bc61376ee031d80878ee6099e0b1a87a1bd711d8068298421418c9f8147",
+        "size_bytes": 358223333
+      }
+    }
+  }
+}
